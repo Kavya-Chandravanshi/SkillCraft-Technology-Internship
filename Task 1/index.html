@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Navigation Menu - Modern Web Demo</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts for modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Scroll Progress Indicator Bar -->
+  <div class="scroll-progress-container" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Interactive Fixed Navigation Header -->
+  <header class="navbar-wrapper" id="mainNavbar">
+    <nav class="navbar container" aria-label="Main Navigation">
+      <!-- Brand Logo -->
+      <a href="index.html" class="nav-brand">
+        <span class="brand-icon">✦</span>
+        <span class="brand-text">Aura<span class="brand-accent">Nav</span></span>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item">
+          <a href="#home" class="nav-link active" data-color="#6366f1">
+            <span class="nav-link-text">Home</span>
+            <span class="nav-link-dot"></span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#features" class="nav-link" data-color="#38bdf8">
+            <span class="nav-link-text">Features</span>
+            <span class="nav-link-dot"></span>
+          </a>
+        </li>
+        <li class="nav-item has-dropdown">
+          <a href="#services" class="nav-link" data-color="#10b981" id="servicesDropdownBtn" aria-haspopup="true" aria-expanded="false">
+            <span class="nav-link-text">Services</span>
+            <svg class="dropdown-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="nav-link-dot"></span>
+          </a>
+          <!-- Dropdown Menu -->
+          <ul class="dropdown-menu" aria-label="Services Submenu">
+            <li><a href="#services" class="dropdown-link">UI/UX Design</a></li>
+            <li><a href="#services" class="dropdown-link">Web Development</a></li>
+            <li><a href="#services" class="dropdown-link">Cloud Architecture</a></li>
+            <li><a href="#services" class="dropdown-link">API Integration</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="#portfolio" class="nav-link" data-color="#f59e0b">
+            <span class="nav-link-text">Portfolio</span>
+            <span class="nav-link-dot"></span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#about" class="nav-link" data-color="#ec4899">
+            <span class="nav-link-text">About</span>
+            <span class="nav-link-dot"></span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="about.html" class="nav-link external-link" data-color="#8b5cf6" title="Navigate to separate page">
+            <span class="nav-link-text">About Page ↗</span>
+            <span class="nav-link-dot"></span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#contact" class="nav-link" data-color="#06b6d4">
+            <span class="nav-link-text">Contact</span>
+            <span class="nav-link-dot"></span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Nav Actions (CTA Button & Theme Toggle) -->
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary" id="ctaButton">
+          <span>Get Started</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3.33334 8H12.6667M12.6667 8L8.66668 4M12.6667 8L8.66668 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="navMenu">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Scrollable Content to Showcase Scrolled Menu State -->
+  <main>
+    <!-- Hero Section -->
+    <section class="section hero-section" id="home">
+      <div class="container hero-container">
+        <div class="badge-pill">Interactive Navigation Experience</div>
+        <h1 class="hero-title">Dynamic &amp; Responsive <span class="gradient-text">Navigation Menu</span></h1>
+        <p class="hero-subtitle">
+          Observe how the fixed header dynamically adapts as you scroll down the page and changes styles, shadows, typography, and glow effects on hover.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#features" class="btn btn-primary btn-lg">Explore Features</a>
+          <a href="#about" class="btn btn-secondary btn-lg">Learn More</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-card">
+            <span class="metric-value">Fixed</span>
+            <span class="metric-label">All-Page Visibility</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">Adaptive</span>
+            <span class="metric-label">Scroll Color Shift</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">Smooth</span>
+            <span class="metric-label">Hover &amp; Focus Styles</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">100%</span>
+            <span class="metric-label">Responsive</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Interactive Behavior</span>
+          <h2 class="section-title">Engineered For Polished UX</h2>
+          <p class="section-description">Every state of the navigation menu is refined with CSS transitions and JavaScript hooks.</p>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="card">
+            <div class="card-icon" style="--accent: #6366f1;">📍</div>
+            <h3 class="card-title">Fixed Positioning</h3>
+            <p class="card-text">Stays anchored at the viewport top regardless of scroll depth, guaranteeing instant access to navigation routes at any time.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="--accent: #38bdf8;">🔄</div>
+            <h3 class="card-title">Scroll State Detection</h3>
+            <p class="card-text">JavaScript tracks scroll offset in real-time, compressing the padding and transforming the background into frosted glass with soft borders.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="--accent: #10b981;">🎨</div>
+            <h3 class="card-title">Interactive Hover Effects</h3>
+            <p class="card-text">Hovering individual items dynamically alters colors, scales text indicators, and activates glow highlights across links.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="--accent: #f59e0b;">🧭</div>
+            <h3 class="card-title">Scrollspy Active Tracking</h3>
+            <p class="card-text">IntersectionObserver detects the section currently in view and applies highlighted active states to the corresponding menu item.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="--accent: #ec4899;">📱</div>
+            <h3 class="card-title">Mobile Responsive Drawer</h3>
+            <p class="card-text">Collapses into a sleek hamburger button with animated state transitions and an accessible dropdown drawer on mobile devices.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="--accent: #06b6d4;">📊</div>
+            <h3 class="card-title">Reading Progress Indicator</h3>
+            <p class="card-text">A micro-bar at the top edge of the navigation menu displays the reader's scroll percentage across the entire page.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section alternate-bg" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Capabilities</span>
+          <h2 class="section-title">Specialized Services</h2>
+          <p class="section-description">Notice how the dropdown menu in the header provides quick nested navigation.</p>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="service-card">
+            <h4>Frontend Engineering</h4>
+            <p>Modern HTML5 semantic architecture, CSS custom properties, responsive flexbox/grid, and modular vanilla JavaScript without heavy external libraries.</p>
+          </div>
+          <div class="service-card">
+            <h4>Micro-Interactions &amp; Motion</h4>
+            <p>Hardware-accelerated CSS transforms and transitions designed to achieve 60fps performance on high-refresh-rate displays.</p>
+          </div>
+          <div class="service-card">
+            <h4>Accessible Architecture (a11y)</h4>
+            <p>Full keyboard navigation support, ARIA attributes, semantic roles, and high-contrast color shifts for accessibility.</p>
+          </div>
+          <div class="service-card">
+            <h4>Cross-Browser Compatibility</h4>
+            <p>Tested and consistent performance across modern engines including Chromium, WebKit, and Gecko.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Showcase</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-description">Scroll past this section and watch the "Portfolio" link highlight automatically.</p>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="portfolio-item">
+            <div class="portfolio-thumb" style="background: linear-gradient(135deg, #4f46e5, #06b6d4);"></div>
+            <div class="portfolio-meta">
+              <h4>Apex Dashboard</h4>
+              <p>Real-time analytics portal with responsive headers.</p>
+            </div>
+          </div>
+          <div class="portfolio-item">
+            <div class="portfolio-thumb" style="background: linear-gradient(135deg, #ec4899, #f59e0b);"></div>
+            <div class="portfolio-meta">
+              <h4>Nova E-Commerce</h4>
+              <p>Sticky dynamic catalog navigation bar.</p>
+            </div>
+          </div>
+          <div class="portfolio-item">
+            <div class="portfolio-thumb" style="background: linear-gradient(135deg, #10b981, #3b82f6);"></div>
+            <div class="portfolio-meta">
+              <h4>Pulse SaaS App</h4>
+              <p>Interactive dark-mode workspace header.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section alternate-bg" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Architecture</span>
+          <h2 class="section-title">How It Works Under the Hood</h2>
+          <p class="section-description">A breakdown of the trio: HTML5 structure, CSS3 styling, and JavaScript logic.</p>
+        </div>
+
+        <div class="tech-stack-row">
+          <div class="tech-box">
+            <div class="tech-badge html-badge">HTML5</div>
+            <h3>Semantic Structure</h3>
+            <p>Structured using <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, and <code>&lt;ul&gt;</code> tags with descriptive ARIA attributes for screen readers.</p>
+          </div>
+          <div class="tech-box">
+            <div class="tech-badge css-badge">CSS3</div>
+            <h3>Glassmorphism &amp; Variables</h3>
+            <p>Employs <code>position: fixed</code>, <code>backdrop-filter</code>, custom CSS variables, and keyframe transitions for silky-smooth animations.</p>
+          </div>
+          <div class="tech-box">
+            <div class="tech-badge js-badge">JavaScript</div>
+            <h3>Reactive Event Listeners</h3>
+            <p>Handles window scroll events, computes progress percentage, manages hover color transitions, and controls responsive mobile drawers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Get in Touch</span>
+          <h2 class="section-title">Ready to Elevate Your Website?</h2>
+          <p class="section-description">Connect with us or test out the contact form below.</p>
+        </div>
+
+        <div class="contact-box">
+          <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent successfully! (Demo)');">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" placeholder="John Doe" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="john@example.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" rows="4" placeholder="How can we help you?" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="brand-icon">✦</span>
+        <span class="brand-text">Aura<span class="brand-accent">Nav</span></span>
+        <p>Interactive Navigation Menu - Created with HTML, CSS &amp; JavaScript.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="about.html">About Page</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 AuraNav Interactive Menu Demo. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

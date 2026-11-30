@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="p4Grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#311042"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#p4Grad)"/>
+  <rect x="30" y="30" width="740" height="440" rx="12" fill="#0B132B" stroke="#4C1D95" stroke-width="1.5"/>
+  
+  <!-- Header -->
+  <rect x="30" y="30" width="740" height="50" rx="12" fill="#171A38"/>
+  <circle cx="55" cy="55" r="6" fill="#EF4444"/>
+  <circle cx="75" cy="55" r="6" fill="#F59E0B"/>
+  <circle cx="95" cy="55" r="6" fill="#10B981"/>
+  <text x="125" y="60" font-family="sans-serif" font-size="16" font-weight="bold" fill="#EC4899">PulseFlow Health</text>
+  
+  <!-- Activity Rings Display -->
+  <g transform="translate(180, 240)">
+    <!-- Move Ring -->
+    <circle cx="0" cy="0" r="110" fill="none" stroke="#374151" stroke-width="16" opacity="0.4"/>
+    <circle cx="0" cy="0" r="110" fill="none" stroke="#EF4444" stroke-width="16" stroke-dasharray="690" stroke-dashoffset="150" stroke-linecap="round"/>
+    <!-- Exercise Ring -->
+    <circle cx="0" cy="0" r="85" fill="none" stroke="#374151" stroke-width="16" opacity="0.4"/>
+    <circle cx="0" cy="0" r="85" fill="none" stroke="#10B981" stroke-width="16" stroke-dasharray="534" stroke-dashoffset="110" stroke-linecap="round"/>
+    <!-- Stand Ring -->
+    <circle cx="0" cy="0" r="60" fill="none" stroke="#374151" stroke-width="16" opacity="0.4"/>
+    <circle cx="0" cy="0" r="60" fill="none" stroke="#06B6D4" stroke-width="16" stroke-dasharray="377" stroke-dashoffset="80" stroke-linecap="round"/>
+    
+    <text x="0" y="-5" font-family="sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF" text-anchor="middle">88%</text>
+    <text x="0" y="20" font-family="sans-serif" font-size="12" fill="#94A3B8" text-anchor="middle">Goal Reached</text>
+  </g>
+
+  <!-- Metric Panels on Right -->
+  <rect x="360" y="100" width="380" height="90" rx="8" fill="#171A38" stroke="#2E3360"/>
+  <text x="380" y="130" font-family="sans-serif" font-size="13" fill="#F43F5E">🔥 Active Calories</text>
+  <text x="380" y="165" font-family="sans-serif" font-size="26" font-weight="bold" fill="#FFFFFF">780 <tspan font-size="14" fill="#94A3B8">/ 850 kcal</tspan></text>
+  
+  <rect x="360" y="210" width="380" height="90" rx="8" fill="#171A38" stroke="#2E3360"/>
+  <text x="380" y="240" font-family="sans-serif" font-size="13" fill="#10B981">⚡ Exercise Time</text>
+  <text x="380" y="275" font-family="sans-serif" font-size="26" font-weight="bold" fill="#FFFFFF">52 <tspan font-size="14" fill="#94A3B8">/ 45 min</tspan></text>
+
+  <rect x="360" y="320" width="380" height="90" rx="8" fill="#171A38" stroke="#2E3360"/>
+  <text x="380" y="350" font-family="sans-serif" font-size="13" fill="#06B6D4">💧 Hydration & Recovery</text>
+  <text x="380" y="385" font-family="sans-serif" font-size="26" font-weight="bold" fill="#FFFFFF">2.4 <tspan font-size="14" fill="#94A3B8">Litres</tspan></text>
+</svg>

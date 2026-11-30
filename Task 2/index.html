@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Precision Stopwatch</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-theme="dark">
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <svg class="stopwatch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="13" r="8"></circle>
+          <path d="M12 9v4l2.5 2.5"></path>
+          <path d="M10 2h4"></path>
+          <path d="M12 2v3"></path>
+          <path d="M19 6l-1.5 1.5"></path>
+        </svg>
+        <span>Chrono<span class="brand-accent">Precision</span></span>
+      </div>
+      <div class="header-actions">
+        <button id="soundToggleBtn" class="icon-btn" title="Toggle Sound (Mute/Unmute)" aria-label="Toggle Sound">
+          <svg id="soundOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="soundOffIcon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button id="themeToggleBtn" class="icon-btn" title="Toggle Theme" aria-label="Toggle Theme">
+          <svg id="sunIcon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Display Section -->
+    <main class="main-content">
+      <div class="display-card">
+        <!-- Circular progress indicator ring -->
+        <div class="timer-dial-wrapper">
+          <svg class="timer-dial" viewBox="0 0 320 320">
+            <defs>
+              <linearGradient id="dialGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--accent-glow)" />
+                <stop offset="100%" stop-color="var(--accent-primary)" />
+              </linearGradient>
+            </defs>
+            <circle class="dial-background" cx="160" cy="160" r="145"></circle>
+            <circle class="dial-progress" id="dialProgress" cx="160" cy="160" r="145"></circle>
+          </svg>
+
+          <!-- Digital Time Elements -->
+          <div class="timer-center-content">
+            <div class="current-lap-indicator" id="currentLapIndicator">Lap 1</div>
+            <div class="time-readout" id="timeDisplay" aria-live="polite">
+              <span class="time-unit hours-group hidden" id="hoursGroup"><span id="hours">00</span><span class="colon">:</span></span><span class="time-unit"><span id="minutes">00</span><span class="colon">:</span></span><span class="time-unit"><span id="seconds">00</span></span><span class="ms-unit"><span class="period">.</span><span id="milliseconds">00</span></span>
+            </div>
+            <div class="split-readout" id="currentLapTimeDisplay" title="Current Lap Duration">
+              +<span id="lapMinutes">00</span>:<span id="lapSeconds">00</span>.<span id="lapMilliseconds">00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lap Summary Stats Bar -->
+        <div class="stats-bar" id="statsBar">
+          <div class="stat-item">
+            <span class="stat-label">Fastest</span>
+            <span class="stat-value fastest-text" id="fastestLapStat">--:--.--</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-label">Slowest</span>
+            <span class="stat-value slowest-text" id="slowestLapStat">--:--.--</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-label">Average</span>
+            <span class="stat-value" id="averageLapStat">--:--.--</span>
+          </div>
+        </div>
+
+        <!-- Controls Section -->
+        <div class="controls-wrapper">
+          <!-- Lap Button -->
+          <button id="lapBtn" class="control-btn secondary-btn" disabled aria-label="Record Lap Time">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+              <line x1="4" y1="22" x2="4" y2="15"></line>
+            </svg>
+            <span class="btn-text">Lap</span>
+            <span class="key-badge">L</span>
+          </button>
+
+          <!-- Start / Pause Main Button -->
+          <button id="startPauseBtn" class="control-btn primary-btn start" aria-label="Start Stopwatch">
+            <svg id="playIcon" class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <svg id="pauseIcon" class="btn-icon hidden" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+              <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+            </svg>
+            <span class="btn-text" id="startPauseText">Start</span>
+            <span class="key-badge">Space</span>
+          </button>
+
+          <!-- Reset Button -->
+          <button id="resetBtn" class="control-btn secondary-btn" disabled aria-label="Reset Stopwatch">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2.5 2v6h6"></path>
+              <path d="M2.5 8a10 10 0 1 1 2.36 10.66"></path>
+            </svg>
+            <span class="btn-text">Reset</span>
+            <span class="key-badge">R</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Lap Times Table Section -->
+      <section class="laps-section" id="lapsSection">
+        <div class="laps-header">
+          <div class="laps-title-group">
+            <h3>Lap Times</h3>
+            <span class="badge" id="lapCounterBadge">0 laps</span>
+          </div>
+          <div class="laps-actions">
+            <button id="copyLapsBtn" class="pill-btn" title="Copy Laps to Clipboard" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copy</span>
+            </button>
+            <button id="clearLapsBtn" class="pill-btn danger" title="Clear Lap History" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
+              <span>Clear</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="laps-table-container">
+          <div class="lap-table-head">
+            <span class="col-lap">Lap</span>
+            <span class="col-split">Split Time</span>
+            <span class="col-overall">Total Elapsed</span>
+          </div>
+          <ul class="laps-list" id="lapsList">
+            <!-- Empty state -->
+            <li class="empty-state" id="emptyState">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <p>No laps recorded yet. Press <strong>Lap</strong> while the timer is running to capture split times.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer with Shortcuts Help -->
+    <footer class="app-footer">
+      <div class="shortcut-hints">
+        <span><kbd>Space</kbd> Start / Pause</span>
+        <span><kbd>L</kbd> Lap</span>
+        <span><kbd>R</kbd> Reset</span>
+      </div>
+      <p class="copyright">Precision Web Stopwatch &bull; High Accuracy &bull; 100Hz Refresh</p>
+    </footer>
+
+    <!-- Toast Notification for Actions -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

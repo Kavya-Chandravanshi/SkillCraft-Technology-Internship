@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - AuraNav Demo</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Scroll Progress Indicator Bar -->
+  <div class="scroll-progress-container" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Interactive Fixed Navigation Header -->
+  <header class="navbar-wrapper" id="mainNavbar">
+    <nav class="navbar container" aria-label="Main Navigation">
+      <!-- Brand Logo -->
+      <a href="index.html" class="nav-brand">
+        <span class="brand-icon">✦</span>
+        <span class="brand-text">Aura<span class="brand-accent">Nav</span></span>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item">
+          <a href="index.html#home" class="nav-link" data-color="#6366f1">
+            <span class="nav-link-text">Home</span>
+            <span class="nav-link-dot"></span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="index.html#features" class="nav-link" data-color="#38bdf8">
+            <span class="nav-link-text">Features</span>
+            <span class="nav-link-dot"></span>
+          </a>
+        </li>
+        <li class="nav-item has-dropdown">
+          <a href="index.html#services" class="nav-link" data-color="#10b981" id="servicesDropdownBtn" aria-haspopup="true" aria-expanded="false">
+            <span class="nav-link-text">Services</span>
+            <svg class="dropdown-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="nav-link-dot"></span>
+          </a>
+          <!-- Dropdown Menu -->
+          <ul class="dropdown-menu" aria-label="Services Submenu">
+            <li><a href="index.html#services" class="dropdown-link">UI/UX Design</a></li>
+            <li><a href="index.html#services" class="dropdown-link">Web Development</a></li>
+            <li><a href="index.html#services" class="dropdown-link">Cloud Architecture</a></li>
+            <li><a href="index.html#services" class="dropdown-link">API Integration</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="index.html#portfolio" class="nav-link" data-color="#f59e0b">
+            <span class="nav-link-text">Portfolio</span>
+            <span class="nav-link-dot"></span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="about.html" class="nav-link active" data-color="#ec4899">
+            <span class="nav-link-text">About Page</span>
+            <span class="nav-link-dot"></span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="index.html#contact" class="nav-link" data-color="#06b6d4">
+            <span class="nav-link-text">Contact</span>
+            <span class="nav-link-dot"></span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Nav Actions (CTA Button & Theme Toggle) -->
+      <div class="nav-actions">
+        <a href="index.html#contact" class="btn btn-primary" id="ctaButton">
+          <span>Get Started</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3.33334 8H12.6667M12.6667 8L8.66668 4M12.6667 8L8.66668 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="navMenu">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Content -->
+  <main>
+    <section class="section hero-section" style="padding-top: 180px; min-height: 80vh;">
+      <div class="container">
+        <div class="badge-pill">Multi-Page Consistency</div>
+        <h1 class="hero-title">About Aura<span class="gradient-text">Nav</span></h1>
+        <p class="hero-subtitle">
+          Demonstrating multi-page fixed navigation persistence. Notice how the navbar stays pinned to the top with identical hover styling, smooth color shifts, and scroll responsiveness.
+        </p>
+        <div class="hero-cta-group">
+          <a href="index.html" class="btn btn-primary">← Back to Main Page</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alternate-bg">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Specifications</span>
+          <h2 class="section-title">Design Philosophy</h2>
+        </div>
+        <div class="grid grid-3">
+          <div class="card">
+            <div class="card-icon" style="--accent: #6366f1;">💎</div>
+            <h3>Glassmorphic Elevation</h3>
+            <p>Subtle backdrop blur ensures readability over all background graphics and section colors.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="--accent: #38bdf8;">⚡</div>
+            <h3>Zero Dependency</h3>
+            <p>Built with pure HTML5, CSS3, and vanilla JavaScript for ultra-fast loading and zero footprint.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="--accent: #10b981;">🎯</div>
+            <h3>Predictable State</h3>
+            <p>Immediate visual feedback on hover, focus, and scroll transitions without lag.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="brand-icon">✦</span>
+        <span class="brand-text">Aura<span class="brand-accent">Nav</span></span>
+        <p>Interactive Navigation Menu - Created with HTML, CSS &amp; JavaScript.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#features">Features</a>
+        <a href="about.html">About Page</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 AuraNav Interactive Menu Demo. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

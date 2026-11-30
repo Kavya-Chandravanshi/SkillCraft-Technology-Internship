@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic-Tac-Toe Pro | Play vs AI or Friend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="x-mark">✕</span>
+        <span class="title">TIC TAC TOE</span>
+        <span class="o-mark">◯</span>
+      </div>
+      <div class="header-actions">
+        <button id="soundToggleBtn" class="icon-btn" title="Toggle Sound" aria-label="Toggle Sound">
+          <span class="icon" id="soundIcon">🔊</span>
+        </button>
+        <button id="restartBtn" class="icon-btn" title="Restart Round" aria-label="Restart Round">
+          <span class="icon">↻</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Game Card -->
+    <main class="game-wrapper">
+      <!-- Game Mode & Settings Bar -->
+      <section class="controls-bar" aria-label="Game Mode Options">
+        <div class="segmented-control mode-selector" role="radiogroup" aria-label="Select Game Mode">
+          <button type="button" class="segment-btn active" data-mode="ai" id="modeAIBtn" role="radio" aria-checked="true">
+            <span class="btn-icon">🤖</span> vs AI
+          </button>
+          <button type="button" class="segment-btn" data-mode="pvp" id="modePvpBtn" role="radio" aria-checked="false">
+            <span class="btn-icon">👥</span> 2 Players
+          </button>
+        </div>
+
+        <!-- AI Options (Visible only in vs AI mode) -->
+        <div class="ai-config-panel" id="aiConfigPanel">
+          <div class="config-group">
+            <label for="aiDifficulty">Difficulty:</label>
+            <select id="aiDifficulty" class="select-dropdown">
+              <option value="easy">Easy (Casual)</option>
+              <option value="medium">Medium (Smart)</option>
+              <option value="hard" selected>Impossible (Minimax)</option>
+            </select>
+          </div>
+          <div class="config-group marker-choice">
+            <span class="config-label">You Play:</span>
+            <div class="marker-toggle" role="radiogroup" aria-label="Pick Marker">
+              <button type="button" class="marker-btn active" data-marker="X" id="pickXBtn" role="radio" aria-checked="true">X</button>
+              <button type="button" class="marker-btn" data-marker="O" id="pickOBtn" role="radio" aria-checked="false">O</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Status Bar (Turn Indicator) -->
+      <section class="status-bar" aria-live="polite">
+        <div class="turn-indicator" id="turnIndicator">
+          <span class="turn-symbol" id="turnSymbol">X</span>
+          <span class="turn-text" id="turnText">TURN</span>
+        </div>
+        <div class="status-msg" id="statusMessage">Make your move!</div>
+      </section>
+
+      <!-- Board Area -->
+      <section class="board-container" id="boardContainer">
+        <div class="board" id="board" role="grid" aria-label="Tic-Tac-Toe Board">
+          <button class="cell" data-index="0" role="gridcell" aria-label="Cell 1" tabindex="0"></button>
+          <button class="cell" data-index="1" role="gridcell" aria-label="Cell 2" tabindex="0"></button>
+          <button class="cell" data-index="2" role="gridcell" aria-label="Cell 3" tabindex="0"></button>
+          <button class="cell" data-index="3" role="gridcell" aria-label="Cell 4" tabindex="0"></button>
+          <button class="cell" data-index="4" role="gridcell" aria-label="Cell 5" tabindex="0"></button>
+          <button class="cell" data-index="5" role="gridcell" aria-label="Cell 6" tabindex="0"></button>
+          <button class="cell" data-index="6" role="gridcell" aria-label="Cell 7" tabindex="0"></button>
+          <button class="cell" data-index="7" role="gridcell" aria-label="Cell 8" tabindex="0"></button>
+          <button class="cell" data-index="8" role="gridcell" aria-label="Cell 9" tabindex="0"></button>
+        </div>
+        <!-- Strike line canvas/overlay for winning combination -->
+        <svg class="strike-overlay" id="strikeOverlay" viewBox="0 0 300 300" aria-hidden="true">
+          <line id="strikeLine" x1="0" y1="0" x2="0" y2="0" />
+        </svg>
+      </section>
+
+      <!-- Scoreboard -->
+      <section class="scoreboard" aria-label="Scoreboard">
+        <div class="score-card score-x">
+          <span class="score-label" id="labelX">PLAYER X</span>
+          <span class="score-val" id="scoreX">0</span>
+        </div>
+        <div class="score-card score-tie">
+          <span class="score-label">TIES</span>
+          <span class="score-val" id="scoreTies">0</span>
+        </div>
+        <div class="score-card score-o">
+          <span class="score-label" id="labelO">AI (O)</span>
+          <span class="score-val" id="scoreO">0</span>
+        </div>
+      </section>
+
+      <!-- Action Buttons -->
+      <div class="bottom-actions">
+        <button id="undoBtn" class="btn secondary-btn" title="Undo Last Move">
+          <span>↶</span> Undo
+        </button>
+        <button id="resetScoresBtn" class="btn secondary-btn" title="Reset Scores">
+          <span>🗑️</span> Reset Scores
+        </button>
+      </div>
+    </main>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+    <!-- Game Over Announcement Modal / Banner -->
+    <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-badge" id="modalBadge">🎉</div>
+        <h2 id="modalTitle" class="modal-title">PLAYER X WON!</h2>
+        <p id="modalSubtext" class="modal-subtext">Takes the round</p>
+        <div class="modal-buttons">
+          <button id="modalNextRoundBtn" class="btn primary-btn">Next Round</button>
+          <button id="modalCloseBtn" class="btn ghost-btn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Built with HTML, CSS & JavaScript • Unbeatable AI powered by Minimax</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

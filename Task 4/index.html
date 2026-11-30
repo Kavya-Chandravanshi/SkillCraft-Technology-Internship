@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kavya Chandravanshi — Senior Full-Stack Web Developer portfolio showcasing modern web applications, scalable architecture, engineering accomplishments, and UI/UX design.">
+  <meta name="keywords" content="Web Developer, Full Stack Engineer, React, Next.js, Node.js, TypeScript, Portfolio, UI/UX">
+  <meta name="author" content="Kavya Chandravanshi">
+  <title>Kavya Chandravanshi | Senior Full-Stack Web Developer & UI/UX Architect</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+              950: '#1e1b4b',
+            },
+            accent: {
+              cyan: '#06b6d4',
+              teal: '#14b8a6',
+              emerald: '#10b981',
+              rose: '#f43f5e',
+              amber: '#f59e0b',
+            }
+          },
+          animation: {
+            'float-slow': 'float 6s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+            'gradient-x': 'gradientX 12s ease infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.4' },
+              '50%': { opacity: '0.8' },
+            },
+            gradientX: {
+              '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
+              '50%': { 'background-size': '200% 200%', 'background-position': 'right center' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300 min-h-screen relative overflow-x-hidden">
+
+  <!-- Ambient Background Glow Elements -->
+  <div class="fixed top-0 left-1/4 w-96 h-96 bg-brand-600/20 rounded-full blur-[128px] pointer-events-none -z-10 animate-pulse-glow"></div>
+  <div class="fixed bottom-1/3 right-10 w-96 h-96 bg-cyan-500/15 rounded-full blur-[140px] pointer-events-none -z-10"></div>
+  <div class="fixed top-1/2 left-10 w-80 h-80 bg-purple-600/15 rounded-full blur-[130px] pointer-events-none -z-10"></div>
+
+  <!-- Header / Navigation -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex items-center justify-between backdrop-blur-xl bg-slate-900/75 dark:bg-slate-950/75 border border-slate-200/20 dark:border-slate-800/80 rounded-2xl px-5 py-3 shadow-lg shadow-black/5">
+      
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-brand-500 rounded-lg p-1">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-cyan-500 flex items-center justify-center text-white font-mono font-bold text-lg shadow-md shadow-brand-500/30 group-hover:scale-105 transition-transform duration-200">
+          AR
+        </div>
+        <div>
+          <span class="font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+            Kavya Chandravanshi
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5 animate-pulse"></span>
+              Available for work
+            </span>
+          </span>
+          <span class="block text-xs text-slate-500 dark:text-slate-400 font-mono">Full-Stack Engineer</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden lg:flex items-center gap-1 xl:gap-2 text-sm font-medium">
+        <a href="#home" class="nav-link px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Home</a>
+        <a href="#about" class="nav-link px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">About</a>
+        <a href="#skills" class="nav-link px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Skills</a>
+        <a href="#experience" class="nav-link px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Experience</a>
+        <a href="#projects" class="nav-link px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Projects</a>
+        <a href="#education" class="nav-link px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Education</a>
+        <a href="#contact" class="nav-link px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Dark / Light Mode Toggle Button -->
+        <button id="theme-toggle" type="button" aria-label="Toggle dark/light theme" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500">
+          <!-- Sun Icon (for dark mode) -->
+          <svg id="theme-toggle-light-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"/>
+          </svg>
+          <!-- Moon Icon (for light mode) -->
+          <svg id="theme-toggle-dark-icon" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+          </svg>
+        </button>
+
+        <!-- Resume Modal Trigger -->
+        <button id="open-resume-btn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 rounded-xl shadow-md shadow-brand-600/25 transition-all duration-200 transform hover:-translate-y-0.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          Resume
+        </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Open mobile navigation menu" class="lg:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path id="hamburger-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            <path id="close-icon" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden mt-3 max-w-7xl mx-auto backdrop-blur-2xl bg-slate-900/95 dark:bg-slate-950/95 border border-slate-200/20 dark:border-slate-800/90 rounded-2xl p-5 shadow-2xl transition-all duration-300">
+      <nav class="flex flex-col space-y-2 text-base font-medium">
+        <a href="#home" class="mobile-nav-link px-4 py-2.5 rounded-xl hover:bg-slate-800 text-slate-200">Home</a>
+        <a href="#about" class="mobile-nav-link px-4 py-2.5 rounded-xl hover:bg-slate-800 text-slate-200">About Me</a>
+        <a href="#skills" class="mobile-nav-link px-4 py-2.5 rounded-xl hover:bg-slate-800 text-slate-200">Skills & Tech Stack</a>
+        <a href="#experience" class="mobile-nav-link px-4 py-2.5 rounded-xl hover:bg-slate-800 text-slate-200">Professional Experience</a>
+        <a href="#projects" class="mobile-nav-link px-4 py-2.5 rounded-xl hover:bg-slate-800 text-slate-200">Projects & Accomplishments</a>
+        <a href="#education" class="mobile-nav-link px-4 py-2.5 rounded-xl hover:bg-slate-800 text-slate-200">Education & Credentials</a>
+        <a href="#contact" class="mobile-nav-link px-4 py-2.5 rounded-xl hover:bg-slate-800 text-slate-200">Contact Me</a>
+      </nav>
+      <div class="mt-4 pt-4 border-t border-slate-800 flex items-center justify-between">
+        <button id="open-resume-mobile-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-brand-600 rounded-xl">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          View Full Resume
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="pt-28 sm:pt-32">
+
+    <!-- HERO SECTION (HOME) -->
+    <section id="home" class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 lg:py-28 flex flex-col justify-center min-h-[calc(100vh-8rem)]">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Hero Left Column: Intro & Headline -->
+        <div class="lg:col-span-7 flex flex-col items-start space-y-6">
+          
+          <!-- Welcome Pill -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/80 dark:bg-slate-900/90 border border-brand-500/30 text-brand-400 text-xs sm:text-sm font-mono shadow-sm">
+            <span class="inline-block w-2 h-2 rounded-full bg-brand-400 animate-ping"></span>
+            <span>Hi, my name is Kavya Chandravanshi</span>
+          </div>
+
+          <!-- Captivating Main Headline -->
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+            Crafting <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-indigo-400 to-cyan-400 animate-gradient-x">high-performance</span> web experiences & resilient systems.
+          </h1>
+
+          <!-- Dynamic Typing Headline Subtitle -->
+          <div class="h-10 sm:h-8 flex items-center font-mono text-base sm:text-xl text-brand-500 dark:text-brand-300">
+            <span class="mr-2 text-slate-400">// I am a</span>
+            <span id="typed-text" class="font-semibold text-cyan-400 border-r-2 border-cyan-400 pr-1 animate-pulse"></span>
+          </div>
+
+          <!-- Summary of Skills & Elevator Pitch -->
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+            I am a full-stack web developer and software architect with over 5 years of experience building mission-critical web applications. Specializing in modern JavaScript/TypeScript ecosystems (<span class="text-brand-400 font-semibold">React, Next.js, Node.js</span>), distributed cloud APIs, and pixel-perfect, accessible UI/UX.
+          </p>
+
+          <!-- Core Skills Badge Cloud Quick Preview -->
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="skill-tag">TypeScript</span>
+            <span class="skill-tag">React 19 & Next.js</span>
+            <span class="skill-tag">Node.js & Express</span>
+            <span class="skill-tag">PostgreSQL & Redis</span>
+            <span class="skill-tag">Tailwind CSS</span>
+            <span class="skill-tag">Docker & AWS</span>
+            <span class="skill-tag">GraphQL & REST</span>
+          </div>
+
+          <!-- Action Buttons (CTAs) -->
+          <div class="flex flex-wrap items-center gap-4 pt-4 w-full sm:w-auto">
+            <a href="#projects" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-base font-semibold text-white bg-gradient-to-r from-brand-600 via-indigo-600 to-brand-700 hover:from-brand-500 hover:to-indigo-500 rounded-xl shadow-lg shadow-brand-500/30 hover:shadow-brand-500/50 transform hover:-translate-y-0.5 transition-all duration-200">
+              Explore Projects
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+              </svg>
+            </a>
+            
+            <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-base font-semibold text-slate-900 dark:text-slate-200 bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-800 rounded-xl transition-all duration-200">
+              Get in Touch
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </a>
+
+            <!-- 1-Click Copy Email Pill -->
+            <button id="copy-email-hero" type="button" class="inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-mono text-slate-400 hover:text-slate-200 bg-slate-900/60 border border-slate-800 rounded-xl hover:border-slate-700 transition-colors">
+              <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+              <span>kavya.chandravanshi@example.com</span>
+            </button>
+          </div>
+
+          <!-- Social Links -->
+          <div class="flex items-center gap-4 pt-2">
+            <span class="text-xs uppercase font-mono tracking-wider text-slate-500">Connect:</span>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="text-slate-400 hover:text-brand-400 transition-colors">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="text-slate-400 hover:text-brand-400 transition-colors">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+            </a>
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter Profile" class="text-slate-400 hover:text-brand-400 transition-colors">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <a href="mailto:kavya.chandravanshi@example.com" aria-label="Send direct email" class="text-slate-400 hover:text-brand-400 transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Hero Right Column: Professional Photo / Avatar & Floating Highlights -->
+        <div class="lg:col-span-5 flex justify-center items-center relative">
+          
+          <div class="relative w-72 sm:w-80 md:w-96 aspect-square group">
+            
+            <!-- Layered Gradient Rings & Glow -->
+            <div class="absolute -inset-4 bg-gradient-to-r from-brand-500 via-indigo-600 to-cyan-500 rounded-full blur-2xl opacity-50 group-hover:opacity-80 transition duration-700 animate-pulse-glow"></div>
+            <div class="absolute -inset-1.5 bg-gradient-to-r from-brand-400 to-cyan-400 rounded-full opacity-70 group-hover:opacity-100 transition duration-300"></div>
+
+            <!-- Professional Photo Container -->
+            <div class="relative w-full h-full rounded-full bg-slate-900 border-4 border-slate-900 overflow-hidden shadow-2xl flex items-center justify-center">
+              <img src="assets/avatar.svg" alt="Kavya Chandravanshi - Professional Full-Stack Developer Photo" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" loading="eager">
+            </div>
+
+            <!-- Floating Badge: Experience -->
+            <div class="absolute -top-3 -right-2 bg-slate-900/90 backdrop-blur-md border border-slate-700/80 rounded-2xl p-3 shadow-xl animate-float-slow flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center font-bold text-lg">
+                5+
+              </div>
+              <div class="text-left leading-tight">
+                <span class="block text-xs text-slate-400 uppercase tracking-wider font-mono">Experience</span>
+                <span class="font-bold text-sm text-white">Years Building</span>
+              </div>
+            </div>
+
+            <!-- Floating Badge: Architecture / React -->
+            <div class="absolute -bottom-4 -left-4 bg-slate-900/90 backdrop-blur-md border border-slate-700/80 rounded-2xl p-3 shadow-xl flex items-center gap-3" style="animation: float 7s ease-in-out infinite 1s;">
+              <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
+                <svg class="w-6 h-6 animate-spin" style="animation-duration: 10s;" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"/>
+                  <ellipse cx="12" cy="12" rx="10" ry="4" stroke="currentColor" stroke-width="1.5" transform="rotate(30 12 12)"/>
+                  <ellipse cx="12" cy="12" rx="10" ry="4" stroke="currentColor" stroke-width="1.5" transform="rotate(-30 12 12)"/>
+                  <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                </svg>
+              </div>
+              <div class="text-left leading-tight">
+                <span class="block text-xs text-slate-400 uppercase tracking-wider font-mono">Core Stack</span>
+                <span class="font-bold text-sm text-white">Next.js & React 19</span>
+              </div>
+            </div>
+
+            <!-- Floating Badge: High Performance -->
+            <div class="absolute top-1/2 -left-8 -translate-y-1/2 bg-slate-900/90 backdrop-blur-md border border-slate-700/80 rounded-2xl py-2 px-3 shadow-xl hidden sm:flex items-center gap-2" style="animation: float 5s ease-in-out infinite 0.5s;">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-xs font-mono text-emerald-300 font-medium">99.9% Uptime</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Quick Metrics Counter Strip -->
+      <div class="mt-16 sm:mt-20 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 border-t border-slate-800/80 pt-10">
+        <div class="stat-card">
+          <div class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-indigo-300 font-mono">45+</div>
+          <div class="text-xs sm:text-sm text-slate-400 mt-1 font-medium">Completed Projects</div>
+        </div>
+        <div class="stat-card">
+          <div class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-teal-300 font-mono">500K+</div>
+          <div class="text-xs sm:text-sm text-slate-400 mt-1 font-medium">Active App Users</div>
+        </div>
+        <div class="stat-card">
+          <div class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-300 font-mono">100/100</div>
+          <div class="text-xs sm:text-sm text-slate-400 mt-1 font-medium">Lighthouse Performance</div>
+        </div>
+        <div class="stat-card">
+          <div class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-300 font-mono">2.5K+</div>
+          <div class="text-xs sm:text-sm text-slate-400 mt-1 font-medium">GitHub Community Stars</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 border-t border-slate-900">
+      
+      <!-- Section Header -->
+      <div class="max-w-3xl mb-16">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-brand-500/10 border border-brand-500/20 text-brand-400 font-mono text-xs uppercase tracking-widest mb-3">
+          // 01. Background & Story
+        </div>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+          About Me: Passion, Engineering & Vision
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-slate-400 leading-relaxed">
+          I am a craftsman of the modern web, dedicated to transforming intricate technical hurdles into seamless, human-centric software.
+        </p>
+      </div>
+
+      <!-- Main About Grid: Bio + Highlights -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Detailed Background Story (Left 7 Cols) -->
+        <div class="lg:col-span-7 space-y-6 text-slate-300 leading-relaxed text-base sm:text-lg">
+          <div class="p-6 sm:p-8 rounded-3xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-brand-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+            <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center font-mono text-sm">01</span>
+              The Journey So Far
+            </h3>
+            <p class="mb-4 text-slate-300">
+              My software development journey began during my Computer Science studies at UC Berkeley, where I fell in love with the intersection of algorithmic efficiency and real-time user experiences. What started with tinkering with Linux kernels and low-level C quickly evolved into a passion for the open web.
+            </p>
+            <p class="mb-4 text-slate-300">
+              Over the past 5+ years, I have architected and deployed applications ranging from zero-to-one startups to high-throughput enterprise SaaS platforms. I specialize in building full-cycle systems: responsive React frontends, robust Node.js/Go API services, high-performance database queries, and automated CI/CD cloud pipelines.
+            </p>
+            <p class="text-slate-300">
+              I believe great code is not only clean and testable, but empathetic. A great web application respects the user's time with sub-second page loads, treats accessibility as a fundamental right rather than an afterthought, and scales effortlessly under pressure.
+            </p>
+          </div>
+
+          <!-- Personal Philosophy / Core Values -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-slate-900/40 border border-slate-800 hover:border-slate-700 transition-colors">
+              <div class="text-brand-400 text-2xl mb-2">⚡</div>
+              <h4 class="font-bold text-white text-base mb-1">Performance Obsessed</h4>
+              <p class="text-xs sm:text-sm text-slate-400">
+                Profiling waterfalls, minimizing client bundles, lazy-loading assets, and achieving 100/100 Core Web Vitals on every project.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-900/40 border border-slate-800 hover:border-slate-700 transition-colors">
+              <div class="text-cyan-400 text-2xl mb-2">🎨</div>
+              <h4 class="font-bold text-white text-base mb-1">Design System Advocate</h4>
+              <p class="text-xs sm:text-sm text-slate-400">
+                Bridging engineering with Figma. Building reusable, accessible component libraries that developers and designers love.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-900/40 border border-slate-800 hover:border-slate-700 transition-colors">
+              <div class="text-emerald-400 text-2xl mb-2">🛡️</div>
+              <h4 class="font-bold text-white text-base mb-1">Resilient Backend</h4>
+              <p class="text-xs sm:text-sm text-slate-400">
+                Designing type-safe, idempotently executed REST & GraphQL services with Redis caching, PostgreSQL indexes, and fault tolerance.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-900/40 border border-slate-800 hover:border-slate-700 transition-colors">
+              <div class="text-purple-400 text-2xl mb-2">🤝</div>
+              <h4 class="font-bold text-white text-base mb-1">Collaborative Mentor</h4>
+              <p class="text-xs sm:text-sm text-slate-400">
+                Active code reviewer, documentation champion, and mentor to junior engineers. Committed to clear and transparent communication.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right 5 Cols: Quick Facts, Hobbies & Work Style -->
+        <div class="lg:col-span-5 space-y-6">
+          
+          <!-- Quick Bio Card -->
+          <div class="p-6 sm:p-8 rounded-3xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-xl">
+            <h3 class="text-lg font-bold text-white mb-6 flex items-center justify-between">
+              <span>Quick Snapshot</span>
+              <span class="w-3 h-3 rounded-full bg-brand-500 animate-pulse"></span>
+            </h3>
+
+            <dl class="space-y-4 text-sm">
+              <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
+                <dt class="text-slate-400 font-mono">Location:</dt>
+                <dd class="text-white font-medium text-right">San Francisco, CA (Remote Friendly)</dd>
+              </div>
+              <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
+                <dt class="text-slate-400 font-mono">Current Focus:</dt>
+                <dd class="text-brand-300 font-medium text-right">Full-Stack SaaS & Real-Time AI Web Apps</dd>
+              </div>
+              <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
+                <dt class="text-slate-400 font-mono">Degree:</dt>
+                <dd class="text-white font-medium text-right">B.S. in Computer Science (Magna Cum Laude)</dd>
+              </div>
+              <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
+                <dt class="text-slate-400 font-mono">Years in Tech:</dt>
+                <dd class="text-white font-medium text-right">5+ Years Industry Experience</dd>
+              </div>
+              <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
+                <dt class="text-slate-400 font-mono">Availability:</dt>
+                <dd class="text-emerald-400 font-medium text-right flex items-center gap-1.5 justify-end">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  Open to Full-Time & Consulting
+                </dd>
+              </div>
+              <div class="flex items-center justify-between">
+                <dt class="text-slate-400 font-mono">Languages:</dt>
+                <dd class="text-white font-medium text-right">English (Native), Spanish (Fluent)</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Beyond The Terminal Card -->
+          <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-slate-900/80 to-slate-950/90 border border-slate-800/80">
+            <h3 class="text-lg font-bold text-white mb-4">Beyond the Terminal</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-4">
+              When I'm not writing code or debugging distributed systems, you'll find me:
+            </p>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-3 py-1.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700/60">☕ Specialty Espresso Brewing</span>
+              <span class="px-3 py-1.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700/60">🧗 Bouldering & Rock Climbing</span>
+              <span class="px-3 py-1.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700/60">🎹 Ambient Synth Music</span>
+              <span class="px-3 py-1.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700/60">📚 Sci-Fi Literature</span>
+              <span class="px-3 py-1.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700/60">🌱 Open Source Tooling</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SKILLS & TECH STACK SECTION -->
+    <section id="skills" class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 border-t border-slate-900">
+      
+      <!-- Section Header -->
+      <div class="max-w-3xl mb-12">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 font-mono text-xs uppercase tracking-widest mb-3">
+          // 02. Technical Arsenal
+        </div>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+          Skills & Technical Expertise
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-slate-400 leading-relaxed">
+          A comprehensive suite of modern frameworks, programming languages, database engines, and DevOps tools honed across production deployments.
+        </p>
+      </div>
+
+      <!-- Interactive Skill Filter Tabs -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-10 pb-2 overflow-x-auto">
+        <button type="button" class="skill-tab-btn active" data-category="all">All Disciplines</button>
+        <button type="button" class="skill-tab-btn" data-category="frontend">Frontend & UI/UX</button>
+        <button type="button" class="skill-tab-btn" data-category="backend">Backend & Architecture</button>
+        <button type="button" class="skill-tab-btn" data-category="database">Database & Cloud</button>
+        <button type="button" class="skill-tab-btn" data-category="devops">DevOps & Testing</button>
+      </div>
+
+      <!-- Skills Cards Grid -->
+      <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Frontend Skill 1: TypeScript & JavaScript -->
+        <div class="skill-card" data-category="frontend">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center font-mono font-bold text-xl">
+              TS
+            </div>
+            <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20">95% Mastery</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">TypeScript & Modern JavaScript</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mb-4">
+            ESNext, strict type systems, generics, functional programming, DOM event loop optimization, and asynchronous architectures.
+          </p>
+          <div class="skill-meter">
+            <div class="skill-meter-fill bg-blue-500" style="width: 95%;"></div>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            <span class="mini-tag">TypeScript 5</span>
+            <span class="mini-tag">ES2024</span>
+            <span class="mini-tag">Generics</span>
+            <span class="mini-tag">Zod</span>
+          </div>
+        </div>
+
+        <!-- Frontend Skill 2: React 19 & Next.js 15 -->
+        <div class="skill-card" data-category="frontend">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center font-mono font-bold text-xl">
+              ⚛
+            </div>
+            <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">96% Mastery</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">React 19 & Next.js 15 (SSR/SSG)</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mb-4">
+            React Server Components, App Router, Suspense, streaming SSR, custom hooks, atomic state management, and micro-frontends.
+          </p>
+          <div class="skill-meter">
+            <div class="skill-meter-fill bg-cyan-400" style="width: 96%;"></div>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            <span class="mini-tag">React Server Components</span>
+            <span class="mini-tag">App Router</span>
+            <span class="mini-tag">Zustand</span>
+            <span class="mini-tag">TanStack Query</span>
+          </div>
+        </div>
+
+        <!-- Frontend Skill 3: Tailwind CSS & UI/UX Design -->
+        <div class="skill-card" data-category="frontend">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-teal-500/10 border border-teal-500/20 text-teal-400 flex items-center justify-center font-mono font-bold text-xl">
+              🎨
+            </div>
+            <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/20">92% Mastery</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Tailwind CSS & Design Systems</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mb-4">
+            Responsive layouts, glassmorphism, Framer Motion transitions, dark mode architectures, WCAG AAA compliance, and Figma tokens.
+          </p>
+          <div class="skill-meter">
+            <div class="skill-meter-fill bg-teal-400" style="width: 92%;"></div>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            <span class="mini-tag">Tailwind CSS 3/4</span>
+            <span class="mini-tag">Framer Motion</span>
+            <span class="mini-tag">Radix UI</span>
+            <span class="mini-tag">Figma</span>
+          </div>
+        </div>
+
+        <!-- Backend Skill 1: Node.js, Express & Fastify -->
+        <div class="skill-card" data-category="backend">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center font-mono font-bold text-xl">
+              ⬢
+            </div>
+            <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">90% Mastery</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Node.js, Express & Microservices</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mb-4">
+            Event-driven backend services, clustering, non-blocking I/O streams, rate limiting, JWT authentication, and WebSockets.
+          </p>
+          <div class="skill-meter">
+            <div class="skill-meter-fill bg-emerald-400" style="width: 90%;"></div>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            <span class="mini-tag">Node.js</span>
+            <span class="mini-tag">Express</span>
+            <span class="mini-tag">NestJS</span>
+            <span class="mini-tag">Socket.io</span>
+          </div>
+        </div>
+
+        <!-- Backend Skill 2: RESTful & GraphQL APIs -->
+        <div class="skill-card" data-category="backend">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-pink-500/10 border border-pink-500/20 text-pink-400 flex items-center justify-center font-mono font-bold text-xl">
+              ☊
+            </div>
+            <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-pink-500/10 text-pink-300 border border-pink-500/20">94% Mastery</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">REST, GraphQL & gRPC APIs</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mb-4">
+            Declarative API schemas, OpenAPI/Swagger specifications, Apollo GraphQL federation, query caching, and pagination.
+          </p>
+          <div class="skill-meter">
+            <div class="skill-meter-fill bg-pink-400" style="width: 94%;"></div>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            <span class="mini-tag">GraphQL</span>
+            <span class="mini-tag">RESTful</span>
+            <span class="mini-tag">OpenAPI 3.0</span>
+            <span class="mini-tag">Apollo</span>
+          </div>
+        </div>
+
+        <!-- Database & Cloud 1: PostgreSQL & Prisma -->
+        <div class="skill-card" data-category="database">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center font-mono font-bold text-xl">
+              🐘
+            </div>
+            <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">88% Mastery</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">PostgreSQL, Prisma & Redis</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mb-4">
+            Relational modeling, indexing strategies, CTEs, migration management with Prisma/Drizzle, and Redis in-memory caching.
+          </p>
+          <div class="skill-meter">
+            <div class="skill-meter-fill bg-indigo-400" style="width: 88%;"></div>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            <span class="mini-tag">PostgreSQL</span>
+            <span class="mini-tag">Prisma ORM</span>
+            <span class="mini-tag">Drizzle</span>
+            <span class="mini-tag">Redis Pub/Sub</span>
+          </div>
+        </div>
+
+        <!-- Database & Cloud 2: MongoDB & NoSQL -->
+        <div class="skill-card" data-category="database">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-green-500/10 border border-green-500/20 text-green-400 flex items-center justify-center font-mono font-bold text-xl">
+              🍃
+            </div>
+            <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-green-500/10 text-green-300 border border-green-500/20">86% Mastery</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">MongoDB & NoSQL Architecture</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mb-4">
+            Document schemas, aggregation pipelines, replica sets, sharding, and real-time MongoDB Change Streams.
+          </p>
+          <div class="skill-meter">
+            <div class="skill-meter-fill bg-green-400" style="width: 86%;"></div>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            <span class="mini-tag">MongoDB Atlas</span>
+            <span class="mini-tag">Mongoose</span>
+            <span class="mini-tag">DynamoDB</span>
+            <span class="mini-tag">Aggregations</span>
+          </div>
+        </div>
+
+        <!-- DevOps & Testing 1: Docker, CI/CD & AWS -->
+        <div class="skill-card" data-category="devops">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center font-mono font-bold text-xl">
+              🐳
+            </div>
+            <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">85% Mastery</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Docker, AWS & CI/CD Pipelines</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mb-4">
+            Containerization with multi-stage Docker builds, GitHub Actions pipelines, AWS ECS, S3, CloudFront CDN, and Vercel Edge.
+          </p>
+          <div class="skill-meter">
+            <div class="skill-meter-fill bg-amber-400" style="width: 85%;"></div>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            <span class="mini-tag">Docker</span>
+            <span class="mini-tag">GitHub Actions</span>
+            <span class="mini-tag">AWS S3 / ECS</span>
+            <span class="mini-tag">Vercel</span>
+          </div>
+        </div>
+
+        <!-- DevOps & Testing 2: Automated Testing & Performance -->
+        <div class="skill-card" data-category="devops">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center font-mono font-bold text-xl">
+              🧪
+            </div>
+            <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20">90% Mastery</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Automated Testing & Web Vitals</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mb-4">
+            Unit & integration tests with Vitest / Jest, E2E browser automation with Playwright, and Lighthouse performance auditing.
+          </p>
+          <div class="skill-meter">
+            <div class="skill-meter-fill bg-purple-400" style="width: 90%;"></div>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            <span class="mini-tag">Vitest</span>
+            <span class="mini-tag">Playwright</span>
+            <span class="mini-tag">Jest</span>
+            <span class="mini-tag">Core Web Vitals</span>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- PROFESSIONAL EXPERIENCE SECTION -->
+    <section id="experience" class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 border-t border-slate-900">
+      
+      <!-- Section Header -->
+      <div class="max-w-3xl mb-16">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs uppercase tracking-widest mb-3">
+          // 03. Career Milestones
+        </div>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+          Professional Experience
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-slate-400 leading-relaxed">
+          A track record of engineering leadership, scalable system development, and delivering high-impact business outcomes.
+        </p>
+      </div>
+
+      <!-- Experience Timeline -->
+      <div class="relative pl-6 sm:pl-8 border-l-2 border-slate-800 space-y-12">
+        
+        <!-- Experience Item 1: Senior Full Stack Engineer -->
+        <div class="relative group">
+          <!-- Timeline Indicator Node -->
+          <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-brand-500 border-4 border-slate-950 group-hover:scale-125 transition-transform"></div>
+
+          <div class="p-6 sm:p-8 rounded-3xl bg-slate-900/60 border border-slate-800/80 hover:border-brand-500/40 transition-all duration-300">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-wider text-brand-400 font-semibold">Apex Cloud Systems • San Francisco, CA</span>
+                <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Senior Full Stack Engineer & Tech Lead</h3>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-brand-500/10 text-brand-300 border border-brand-500/20 self-start sm:self-auto">
+                2023 — Present
+              </span>
+            </div>
+
+            <p class="text-slate-300 mb-6 text-sm sm:text-base leading-relaxed">
+              Spearheading the engineering architecture of Apex's next-generation SaaS enterprise control plane, managing a cross-functional pod of 8 frontend and backend engineers.
+            </p>
+
+            <div class="space-y-3 mb-6">
+              <div class="flex items-start gap-3 text-sm text-slate-300">
+                <span class="text-brand-400 mt-1 font-bold">✓</span>
+                <span>Led migration of monolithic frontend to Next.js 15 App Router & React Server Components, cutting initial page load times by <strong>42%</strong> and improving SEO rankings by <strong>65%</strong>.</span>
+              </div>
+              <div class="flex items-start gap-3 text-sm text-slate-300">
+                <span class="text-brand-400 mt-1 font-bold">✓</span>
+                <span>Architected high-throughput GraphQL gateway handling over <strong>25 Million</strong> daily API calls with <strong>99.99%</strong> SLA uptime and sub-40ms response latency.</span>
+              </div>
+              <div class="flex items-start gap-3 text-sm text-slate-300">
+                <span class="text-brand-400 mt-1 font-bold">✓</span>
+                <span>Instituted automated CI/CD pipelines with Playwright E2E tests, reducing production regression incidents by <strong>38%</strong>.</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-800/60">
+              <span class="mini-tag">Next.js 15</span>
+              <span class="mini-tag">TypeScript</span>
+              <span class="mini-tag">Node.js</span>
+              <span class="mini-tag">GraphQL</span>
+              <span class="mini-tag">PostgreSQL</span>
+              <span class="mini-tag">Docker</span>
+              <span class="mini-tag">AWS ECS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience Item 2: Full Stack Web Developer -->
+        <div class="relative group">
+          <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-cyan-500 border-4 border-slate-950 group-hover:scale-125 transition-transform"></div>
+
+          <div class="p-6 sm:p-8 rounded-3xl bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/40 transition-all duration-300">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-semibold">Horizon Digital Labs • Austin, TX (Remote)</span>
+                <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Full Stack Web Developer</h3>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 self-start sm:self-auto">
+                2021 — 2023
+              </span>
+            </div>
+
+            <p class="text-slate-300 mb-6 text-sm sm:text-base leading-relaxed">
+              Engineered real-time data visualization dashboards and multi-tenant e-commerce web applications serving more than 120,000 active monthly users.
+            </p>
+
+            <div class="space-y-3 mb-6">
+              <div class="flex items-start gap-3 text-sm text-slate-300">
+                <span class="text-cyan-400 mt-1 font-bold">✓</span>
+                <span>Constructed real-time WebSocket collaborative state synchronization engine using Redis Pub/Sub, facilitating sub-15ms sync between active sessions.</span>
+              </div>
+              <div class="flex items-start gap-3 text-sm text-slate-300">
+                <span class="text-cyan-400 mt-1 font-bold">✓</span>
+                <span>Re-engineered payment checkout funnel with Stripe Elements, reducing user abandonment rate by <strong>19%</strong> and driving \$2.4M in annual recurring revenue.</span>
+              </div>
+              <div class="flex items-start gap-3 text-sm text-slate-300">
+                <span class="text-cyan-400 mt-1 font-bold">✓</span>
+                <span>Reduced client JavaScript bundle size by <strong>54%</strong> through tree-shaking, code-splitting, and dynamic imports.</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-800/60">
+              <span class="mini-tag">React</span>
+              <span class="mini-tag">Express.js</span>
+              <span class="mini-tag">Redis</span>
+              <span class="mini-tag">Stripe API</span>
+              <span class="mini-tag">WebSockets</span>
+              <span class="mini-tag">MongoDB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience Item 3: Frontend Developer -->
+        <div class="relative group">
+          <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-indigo-500 border-4 border-slate-950 group-hover:scale-125 transition-transform"></div>
+
+          <div class="p-6 sm:p-8 rounded-3xl bg-slate-900/60 border border-slate-800/80 hover:border-indigo-500/40 transition-all duration-300">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-wider text-indigo-400 font-semibold">PixelCraft Interactive • San Jose, CA</span>
+                <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Frontend Web Developer</h3>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 self-start sm:self-auto">
+                2019 — 2021
+              </span>
+            </div>
+
+            <p class="text-slate-300 mb-6 text-sm sm:text-base leading-relaxed">
+              Developed 20+ responsive web applications and marketing interfaces for venture-backed tech startups, adhering to pixel-perfect design specifications.
+            </p>
+
+            <div class="space-y-3 mb-6">
+              <div class="flex items-start gap-3 text-sm text-slate-300">
+                <span class="text-indigo-400 mt-1 font-bold">✓</span>
+                <span>Spearheaded accessibility (a11y) overhaul, bringing 15 legacy client web properties to full <strong>WCAG 2.1 AA</strong> compliance.</span>
+              </div>
+              <div class="flex items-start gap-3 text-sm text-slate-300">
+                <span class="text-indigo-400 mt-1 font-bold">✓</span>
+                <span>Built internal reusable design system and component library, accelerating agency sprint delivery times by <strong>35%</strong>.</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-800/60">
+              <span class="mini-tag">JavaScript ES6+</span>
+              <span class="mini-tag">React</span>
+              <span class="mini-tag">Sass / CSS3</span>
+              <span class="mini-tag">WCAG AA</span>
+              <span class="mini-tag">Webpack</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- EDUCATION & CERTIFICATIONS SECTION -->
+    <section id="education" class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 border-t border-slate-900">
+      
+      <!-- Section Header -->
+      <div class="max-w-3xl mb-16">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-400 font-mono text-xs uppercase tracking-widest mb-3">
+          // 04. Education & Credentials
+        </div>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+          Academic Background & Certifications
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-slate-400 leading-relaxed">
+          Rigorous computer science fundamentals blended with industry certifications validating cloud architecture, full-stack mastery, and database engineering.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Degree Card (Left 6 Cols) -->
+        <div class="lg:col-span-6 p-6 sm:p-8 rounded-3xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-xl relative overflow-hidden">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-3xl">🎓</span>
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              Magna Cum Laude (GPA: 3.89)
+            </span>
+          </div>
+
+          <h3 class="text-2xl font-bold text-white mb-1">Bachelor of Science in Computer Science</h3>
+          <p class="text-brand-400 font-medium mb-4">University of California, Berkeley • 2015 — 2019</p>
+
+          <p class="text-slate-300 text-sm leading-relaxed mb-6">
+            Comprehensive curriculum focused on core systems engineering, discrete mathematics, distributed computing, algorithms, and software architecture.
+          </p>
+
+          <div class="border-t border-slate-800/80 pt-4">
+            <h4 class="text-xs uppercase font-mono tracking-wider text-slate-400 mb-3">Key Academic Coursework:</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-300">
+              <div class="flex items-center gap-2">
+                <span class="text-brand-400">•</span>
+                <span>Data Structures & Algorithms</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-brand-400">•</span>
+                <span>Distributed Systems (CS 162)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-brand-400">•</span>
+                <span>Database Systems (CS 186)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-brand-400">•</span>
+                <span>Human-Computer Interaction (HCI)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-brand-400">•</span>
+                <span>Computer Security & Cryptography</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-brand-400">•</span>
+                <span>Computer Networks & Protocols</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Professional Certifications (Right 6 Cols) -->
+        <div class="lg:col-span-6 space-y-4">
+          
+          <!-- Cert 1 -->
+          <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80 flex items-center gap-4 hover:border-slate-700 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-xl">
+              ☁
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between">
+                <h4 class="text-base font-bold text-white truncate">AWS Certified Solutions Architect</h4>
+                <span class="text-xs font-mono text-emerald-400">Verified</span>
+              </div>
+              <p class="text-xs text-slate-400">Amazon Web Services • Cloud Architecture, High Availability & Security</p>
+            </div>
+          </div>
+
+          <!-- Cert 2 -->
+          <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80 flex items-center gap-4 hover:border-slate-700 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center font-bold text-xl">
+              ∞
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between">
+                <h4 class="text-base font-bold text-white truncate">Meta Full-Stack Engineer Certificate</h4>
+                <span class="text-xs font-mono text-emerald-400">Verified</span>
+              </div>
+              <p class="text-xs text-slate-400">Meta / Coursera • Advanced React, CI/CD, Django & Database Optimization</p>
+            </div>
+          </div>
+
+          <!-- Cert 3 -->
+          <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80 flex items-center gap-4 hover:border-slate-700 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-xl">
+              🍃
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between">
+                <h4 class="text-base font-bold text-white truncate">MongoDB Certified Developer Associate</h4>
+                <span class="text-xs font-mono text-emerald-400">Verified</span>
+              </div>
+              <p class="text-xs text-slate-400">MongoDB University • Data Modeling, Index Tuning & Aggregation</p>
+            </div>
+          </div>
+
+          <!-- Cert 4 -->
+          <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80 flex items-center gap-4 hover:border-slate-700 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-xl">
+              ♿
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between">
+                <h4 class="text-base font-bold text-white truncate">Web Accessibility Specialist (WAS)</h4>
+                <span class="text-xs font-mono text-emerald-400">Verified</span>
+              </div>
+              <p class="text-xs text-slate-400">IAAP • WCAG 2.1/2.2 AAA Standards, ARIA Patterns & Screen Reader Testing</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- PROJECTS & ACCOMPLISHMENTS SHOWCASE -->
+    <section id="projects" class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 border-t border-slate-900">
+      
+      <!-- Section Header -->
+      <div class="max-w-3xl mb-12">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-pink-500/10 border border-pink-500/20 text-pink-400 font-mono text-xs uppercase tracking-widest mb-3">
+          // 05. Featured Engineering
+        </div>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+          Featured Projects & Accomplishments
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-slate-400 leading-relaxed">
+          Production-grade applications built to address real-world business challenges. Click "View Details" on any card to examine the architecture, challenge, and results.
+        </p>
+      </div>
+
+      <!-- Project Category Filters -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-10 pb-2 overflow-x-auto">
+        <button type="button" class="project-tab-btn active" data-filter="all">All Projects (6)</button>
+        <button type="button" class="project-tab-btn" data-filter="fullstack">Full-Stack SaaS</button>
+        <button type="button" class="project-tab-btn" data-filter="ecommerce">E-Commerce & Mobile</button>
+        <button type="button" class="project-tab-btn" data-filter="realtime">Real-Time & AI</button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Project 1: Nexus Analytics -->
+        <article class="project-card" data-category="fullstack" data-project-id="p1">
+          <div class="project-img-wrapper">
+            <img src="assets/project-1.svg" alt="Nexus Analytics SaaS Dashboard" class="project-img" loading="lazy">
+            <div class="project-overlay">
+              <button type="button" class="view-details-btn" data-project="p1">
+                View Architecture Details
+              </button>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono font-semibold text-brand-400">B2B SaaS Analytics</span>
+              <span class="text-xs text-slate-500 font-mono">2024</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-brand-400 transition-colors">
+              Nexus Cloud Analytics
+            </h3>
+            <p class="text-slate-400 text-sm mb-4 line-clamp-2">
+              Real-time telemetry and revenue analytics dashboard with interactive charts, configurable widgets, and automated CSV/PDF report generators.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-6">
+              <span class="mini-tag">Next.js 15</span>
+              <span class="mini-tag">TypeScript</span>
+              <span class="mini-tag">PostgreSQL</span>
+              <span class="mini-tag">Tailwind</span>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-slate-800">
+              <button type="button" class="text-sm font-semibold text-brand-400 hover:text-brand-300 flex items-center gap-1 view-details-link" data-project="p1">
+                Explore Deep Dive →
+              </button>
+              <div class="flex items-center gap-3">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository" class="text-slate-400 hover:text-white transition-colors">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+                <a href="#projects" class="text-slate-400 hover:text-cyan-400 transition-colors" title="Live Preview">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: AuraCommerce -->
+        <article class="project-card" data-category="ecommerce" data-project-id="p2">
+          <div class="project-img-wrapper">
+            <img src="assets/project-2.svg" alt="AuraCommerce Headless Storefront" class="project-img" loading="lazy">
+            <div class="project-overlay">
+              <button type="button" class="view-details-btn" data-project="p2">
+                View Architecture Details
+              </button>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono font-semibold text-emerald-400">Headless E-Commerce</span>
+              <span class="text-xs text-slate-500 font-mono">2024</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">
+              AuraCommerce Platform
+            </h3>
+            <p class="text-slate-400 text-sm mb-4 line-clamp-2">
+              High-speed headless e-commerce store with instant product search, dynamic filtering, persistent cart sync, and PCI-compliant Stripe checkout.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-6">
+              <span class="mini-tag">React 19</span>
+              <span class="mini-tag">Stripe API</span>
+              <span class="mini-tag">Redis</span>
+              <span class="mini-tag">Edge Caching</span>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-slate-800">
+              <button type="button" class="text-sm font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1 view-details-link" data-project="p2">
+                Explore Deep Dive →
+              </button>
+              <div class="flex items-center gap-3">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository" class="text-slate-400 hover:text-white transition-colors">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+                <a href="#projects" class="text-slate-400 hover:text-cyan-400 transition-colors" title="Live Preview">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: SynthCode AI IDE -->
+        <article class="project-card" data-category="realtime" data-project-id="p3">
+          <div class="project-img-wrapper">
+            <img src="assets/project-3.svg" alt="SynthCode AI Web IDE" class="project-img" loading="lazy">
+            <div class="project-overlay">
+              <button type="button" class="view-details-btn" data-project="p3">
+                View Architecture Details
+              </button>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono font-semibold text-purple-400">Developer Tool & AI</span>
+              <span class="text-xs text-slate-500 font-mono">2024</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-purple-400 transition-colors">
+              SynthCode AI IDE & Copilot
+            </h3>
+            <p class="text-slate-400 text-sm mb-4 line-clamp-2">
+              Browser-based code editor with intelligent code completion, semantic AST refactoring, inline diff previews, and WebSocket pair programming.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-6">
+              <span class="mini-tag">Monaco Editor</span>
+              <span class="mini-tag">WebSockets</span>
+              <span class="mini-tag">OpenAI API</span>
+              <span class="mini-tag">Docker</span>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-slate-800">
+              <button type="button" class="text-sm font-semibold text-purple-400 hover:text-purple-300 flex items-center gap-1 view-details-link" data-project="p3">
+                Explore Deep Dive →
+              </button>
+              <div class="flex items-center gap-3">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository" class="text-slate-400 hover:text-white transition-colors">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+                <a href="#projects" class="text-slate-400 hover:text-cyan-400 transition-colors" title="Live Preview">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: PulseFlow Health -->
+        <article class="project-card" data-category="ecommerce" data-project-id="p4">
+          <div class="project-img-wrapper">
+            <img src="assets/project-4.svg" alt="PulseFlow Health Web Application" class="project-img" loading="lazy">
+            <div class="project-overlay">
+              <button type="button" class="view-details-btn" data-project="p4">
+                View Architecture Details
+              </button>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono font-semibold text-rose-400">PWA & Biometrics</span>
+              <span class="text-xs text-slate-500 font-mono">2023</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-rose-400 transition-colors">
+              PulseFlow Health Tracker
+            </h3>
+            <p class="text-slate-400 text-sm mb-4 line-clamp-2">
+              Progressive Web App featuring animated SVG metric rings, IndexedDB offline sync, hydration alerts, and comprehensive activity trend charts.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-6">
+              <span class="mini-tag">PWA</span>
+              <span class="mini-tag">SVG Animations</span>
+              <span class="mini-tag">IndexedDB</span>
+              <span class="mini-tag">Service Workers</span>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-slate-800">
+              <button type="button" class="text-sm font-semibold text-rose-400 hover:text-rose-300 flex items-center gap-1 view-details-link" data-project="p4">
+                Explore Deep Dive →
+              </button>
+              <div class="flex items-center gap-3">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository" class="text-slate-400 hover:text-white transition-colors">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+                <a href="#projects" class="text-slate-400 hover:text-cyan-400 transition-colors" title="Live Preview">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 5: CollabBoard -->
+        <article class="project-card" data-category="realtime" data-project-id="p5">
+          <div class="project-img-wrapper">
+            <img src="assets/project-5.svg" alt="CollabBoard Collaborative Canvas" class="project-img" loading="lazy">
+            <div class="project-overlay">
+              <button type="button" class="view-details-btn" data-project="p5">
+                View Architecture Details
+              </button>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono font-semibold text-amber-400">CRDTs & Canvas</span>
+              <span class="text-xs text-slate-500 font-mono">2023</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-amber-400 transition-colors">
+              CollabBoard Shared Canvas
+            </h3>
+            <p class="text-slate-400 text-sm mb-4 line-clamp-2">
+              Infinite virtual whiteboard built with HTML5 Canvas, WebRTC mesh communication, and Yjs CRDTs for frictionless multi-cursor collaboration.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-6">
+              <span class="mini-tag">HTML5 Canvas</span>
+              <span class="mini-tag">Yjs CRDTs</span>
+              <span class="mini-tag">WebSockets</span>
+              <span class="mini-tag">Tailwind</span>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-slate-800">
+              <button type="button" class="text-sm font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1 view-details-link" data-project="p5">
+                Explore Deep Dive →
+              </button>
+              <div class="flex items-center gap-3">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository" class="text-slate-400 hover:text-white transition-colors">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+                <a href="#projects" class="text-slate-400 hover:text-cyan-400 transition-colors" title="Live Preview">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 6: CloudPulse Edge Monitor -->
+        <article class="project-card" data-category="fullstack" data-project-id="p6">
+          <div class="project-img-wrapper">
+            <img src="assets/project-6.svg" alt="CloudPulse Edge Monitor Platform" class="project-img" loading="lazy">
+            <div class="project-overlay">
+              <button type="button" class="view-details-btn" data-project="p6">
+                View Architecture Details
+              </button>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono font-semibold text-cyan-400">DevOps & Cloud Monitoring</span>
+              <span class="text-xs text-slate-500 font-mono">2023</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">
+              CloudPulse Edge Monitor
+            </h3>
+            <p class="text-slate-400 text-sm mb-4 line-clamp-2">
+              Distributed edge observability tool inspecting latency, SSL certificate health, DNS routing, and automated webhook incident notifications.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-6">
+              <span class="mini-tag">Go Microservices</span>
+              <span class="mini-tag">React Dashboard</span>
+              <span class="mini-tag">TimescaleDB</span>
+              <span class="mini-tag">Prometheus</span>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-slate-800">
+              <button type="button" class="text-sm font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1 view-details-link" data-project="p6">
+                Explore Deep Dive →
+              </button>
+              <div class="flex items-center gap-3">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository" class="text-slate-400 hover:text-white transition-colors">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+                <a href="#projects" class="text-slate-400 hover:text-cyan-400 transition-colors" title="Live Preview">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Key Accomplishments & Awards -->
+      <div class="mt-20 p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-slate-900/90 via-slate-900 to-indigo-950/40 border border-slate-800">
+        <div class="max-w-3xl mb-8">
+          <span class="text-xs font-mono uppercase tracking-widest text-brand-400 font-semibold">Honors & Recognition</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Notable Industry Accomplishments</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-5 rounded-2xl bg-slate-950/60 border border-slate-800 flex flex-col justify-between">
+            <div>
+              <div class="text-3xl mb-3">🏆</div>
+              <h4 class="font-bold text-white text-base mb-1">1st Place — SV Hackathon 2024</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Led team of 4 engineers to build an AI accessibility reader for visually impaired web developers, chosen #1 out of 120+ teams.
+              </p>
+            </div>
+            <span class="text-xs font-mono text-brand-400 mt-4 block">Silicon Valley Tech Council</span>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-950/60 border border-slate-800 flex flex-col justify-between">
+            <div>
+              <div class="text-3xl mb-3">🌟</div>
+              <h4 class="font-bold text-white text-base mb-1">2,500+ GitHub Stars</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Creator of popular open-source utility libraries for React hooks, CSS animation presets, and TypeScript schema validators.
+              </p>
+            </div>
+            <span class="text-xs font-mono text-cyan-400 mt-4 block">Open Source Contributor</span>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-950/60 border border-slate-800 flex flex-col justify-between">
+            <div>
+              <div class="text-3xl mb-3">🎙️</div>
+              <h4 class="font-bold text-white text-base mb-1">Featured Speaker: React Bay Area</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Delivered technical presentation "Architecting Zero-Layout-Shift SPAs with Next.js 15" to 400+ attendees in San Francisco.
+              </p>
+            </div>
+            <span class="text-xs font-mono text-emerald-400 mt-4 block">Bay Area JS Community</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24 border-t border-slate-900">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-mono uppercase tracking-widest text-cyan-400 font-semibold">// Endorsements</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-1">What Colleagues & Leaders Say</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Testimonial 1 -->
+        <div class="p-6 rounded-3xl bg-slate-900/50 border border-slate-800 flex flex-col justify-between">
+          <p class="text-slate-300 text-sm italic leading-relaxed mb-6">
+            "Kavya is that rare 10x engineer who combines deep systems acumen with impeccable visual taste. They single-handedly revolutionized our core web vitals and spearheaded our migration with zero downtime."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-brand-500/20 text-brand-400 font-bold flex items-center justify-center font-mono">
+              SK
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-sm">Siddharth Kumar</h4>
+              <span class="text-xs text-slate-400">VP of Engineering, Apex Cloud Systems</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="p-6 rounded-3xl bg-slate-900/50 border border-slate-800 flex flex-col justify-between">
+          <p class="text-slate-300 text-sm italic leading-relaxed mb-6">
+            "Working with Kavya on our checkout platform was an absolute pleasure. They anticipate edge cases before they happen, write crystal-clear documentation, and elevate every team member around them."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-cyan-500/20 text-cyan-400 font-bold flex items-center justify-center font-mono">
+              EL
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-sm">Elena Rostova</h4>
+              <span class="text-xs text-slate-400">Principal Product Manager, Horizon Labs</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="p-6 rounded-3xl bg-slate-900/50 border border-slate-800 flex flex-col justify-between">
+          <p class="text-slate-300 text-sm italic leading-relaxed mb-6">
+            "Kavya's obsession with accessibility and performance raised our engineering benchmark permanently. Their reusable design patterns cut our feature development cycle by half."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center font-mono">
+              MC
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-sm">Marcus Chen</h4>
+              <span class="text-xs text-slate-400">Design Director, PixelCraft Interactive</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CONTACT SECTION -->
+    <section id="contact" class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 border-t border-slate-900">
+      
+      <!-- Section Header -->
+      <div class="max-w-3xl mb-16">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs uppercase tracking-widest mb-3">
+          // 06. Get In Touch
+        </div>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+          Let's Build Something Extraordinary Together
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-slate-400 leading-relaxed">
+          Whether you have an upcoming project, are looking for a Senior Full-Stack Engineer, or simply want to chat about web architecture — my inbox is always open.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Contact Information Cards (Left 5 Cols) -->
+        <div class="lg:col-span-5 space-y-6">
+          
+          <!-- Direct Email Box with 1-Click Copy -->
+          <div class="p-6 rounded-3xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-xl">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">Direct Email</span>
+              <span class="text-xs font-mono text-emerald-400 flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                &lt; 24h Response
+              </span>
+            </div>
+            <a href="mailto:kavya.chandravanshi@example.com" class="text-base sm:text-lg font-bold text-white hover:text-brand-400 transition-colors block mb-4">
+              kavya.chandravanshi@example.com
+            </a>
+            <button id="copy-email-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition-colors">
+              <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+              <span id="copy-email-text">Copy Email Address</span>
+            </button>
+          </div>
+
+          <!-- Location & Phone Card -->
+          <div class="p-6 rounded-3xl bg-slate-900/60 border border-slate-800/80 space-y-4">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center shrink-0">
+                📍
+              </div>
+              <div>
+                <h4 class="font-bold text-white text-sm">Primary Base</h4>
+                <p class="text-xs text-slate-400">San Francisco, CA • Open to Worldwide Remote & Hybrid</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 pt-3 border-t border-slate-800">
+              <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0">
+                📞
+              </div>
+              <div>
+                <h4 class="font-bold text-white text-sm">Phone / WhatsApp</h4>
+                <p class="text-xs text-slate-400">+1 (555) 019-2834 • Mon — Fri (9am - 6pm PST)</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 pt-3 border-t border-slate-800">
+              <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center shrink-0">
+                💬
+              </div>
+              <div>
+                <h4 class="font-bold text-white text-sm">Socials & Code</h4>
+                <div class="flex items-center gap-3 mt-1.5 text-xs">
+                  <a href="https://github.com" target="_blank" class="text-slate-300 hover:text-brand-400 underline">GitHub</a>
+                  <span>•</span>
+                  <a href="https://linkedin.com" target="_blank" class="text-slate-300 hover:text-brand-400 underline">LinkedIn</a>
+                  <span>•</span>
+                  <a href="https://twitter.com" target="_blank" class="text-slate-300 hover:text-brand-400 underline">Twitter/X</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Availability Status Banner -->
+          <div class="p-5 rounded-2xl bg-gradient-to-r from-emerald-950/40 to-slate-900 border border-emerald-500/30">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider">Immediate Availability</span>
+            </div>
+            <p class="text-xs text-slate-300">
+              Available for full-time senior engineering opportunities, technical consulting, and advisory roles starting Q1/Q2.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Interactive Contact Form (Right 7 Cols) -->
+        <div class="lg:col-span-7">
+          <div class="p-6 sm:p-10 rounded-3xl bg-slate-900/70 border border-slate-800/80 backdrop-blur-xl shadow-2xl">
+            <h3 class="text-xl font-bold text-white mb-2">Send a Direct Message</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mb-6">Fill out the brief form below and I'll get back to you within 24 business hours.</p>
+
+            <form id="contact-form" class="space-y-5" novalidate>
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- Full Name -->
+                <div>
+                  <label for="contact-name" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">
+                    Your Name <span class="text-rose-400">*</span>
+                  </label>
+                  <input type="text" id="contact-name" name="name" required placeholder="e.g. Sarah Jenkins" class="form-input">
+                  <p class="error-msg" id="name-error">Please enter your name.</p>
+                </div>
+
+                <!-- Email Address -->
+                <div>
+                  <label for="contact-email" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">
+                    Email Address <span class="text-rose-400">*</span>
+                  </label>
+                  <input type="email" id="contact-email" name="email" required placeholder="sarah@company.com" class="form-input">
+                  <p class="error-msg" id="email-error">Please enter a valid email address.</p>
+                </div>
+              </div>
+
+              <!-- Subject & Project Type -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="contact-subject" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">
+                    Subject / Topic <span class="text-rose-400">*</span>
+                  </label>
+                  <input type="text" id="contact-subject" name="subject" required placeholder="e.g. Full-Stack Role / Project Inquiry" class="form-input">
+                  <p class="error-msg" id="subject-error">Please enter a subject.</p>
+                </div>
+
+                <div>
+                  <label for="contact-type" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">
+                    Project / Inquiry Type
+                  </label>
+                  <select id="contact-type" name="type" class="form-input text-slate-300">
+                    <option value="full-time">Full-Time Senior Role</option>
+                    <option value="contract">Contract / Consulting</option>
+                    <option value="web-app">Web App Development</option>
+                    <option value="architecture">Architecture Review / Audit</option>
+                    <option value="other">General Networking</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Message -->
+              <div>
+                <label for="contact-message" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">
+                  Your Message <span class="text-rose-400">*</span>
+                </label>
+                <textarea id="contact-message" name="message" rows="5" required placeholder="Tell me about your team, timeline, technical scope, or any questions you have..." class="form-input resize-none"></textarea>
+                <p class="error-msg" id="message-error">Please enter a message (at least 15 characters).</p>
+              </div>
+
+              <!-- Submit Button -->
+              <button id="submit-btn" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold text-white bg-gradient-to-r from-brand-600 via-indigo-600 to-brand-700 hover:from-brand-500 hover:to-indigo-500 rounded-xl shadow-lg shadow-brand-500/25 transition-all duration-200 transform hover:-translate-y-0.5">
+                <span id="submit-spinner" class="hidden">
+                  <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                </span>
+                <span id="submit-text">Send Message 🚀</span>
+              </button>
+
+            </form>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-900 bg-slate-950 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white font-mono font-bold text-sm">
+          AR
+        </div>
+        <p class="text-xs sm:text-sm text-slate-400">
+          © <span id="current-year">2026</span> Kavya Chandravanshi. Designed & Engineered with precision.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-6 text-xs text-slate-400 font-mono">
+        <a href="#home" class="hover:text-brand-400 transition-colors">Home</a>
+        <a href="#about" class="hover:text-brand-400 transition-colors">About</a>
+        <a href="#skills" class="hover:text-brand-400 transition-colors">Skills</a>
+        <a href="#projects" class="hover:text-brand-400 transition-colors">Projects</a>
+        <a href="#contact" class="hover:text-brand-400 transition-colors">Contact</a>
+      </div>
+
+      <!-- Back to Top Button -->
+      <button id="back-to-top" type="button" aria-label="Back to top" class="p-2.5 rounded-xl border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-900 transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+        </svg>
+      </button>
+
+    </div>
+  </footer>
+
+  <!-- RESUME MODAL -->
+  <div id="resume-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md transition-opacity duration-300">
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-in">
+      
+      <!-- Modal Header -->
+      <div class="p-5 sm:p-6 border-b border-slate-800 flex items-center justify-between bg-slate-950/80">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center font-bold">
+            📄
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-white">Kavya Chandravanshi — Professional Resume</h3>
+            <p class="text-xs text-slate-400 font-mono">Senior Full Stack Web Developer & Software Architect</p>
+          </div>
+        </div>
+        
+        <div class="flex items-center gap-2">
+          <!-- Print / Save Button -->
+          <button id="print-resume-btn" type="button" class="px-3 py-1.5 text-xs font-mono text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg transition-colors flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+            </svg>
+            Print / Save
+          </button>
+          <!-- Close Modal Button -->
+          <button id="close-resume-btn" type="button" aria-label="Close modal" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable Resume Content Area -->
+      <div id="printable-resume" class="p-6 sm:p-8 overflow-y-auto space-y-6 text-slate-300 text-sm leading-relaxed">
+        
+        <!-- Resume Summary Header -->
+        <div class="border-b border-slate-800 pb-6">
+          <h2 class="text-2xl font-bold text-white">Kavya Chandravanshi</h2>
+          <p class="text-brand-400 font-medium">Senior Full Stack Web Developer & UI/UX Architect</p>
+          <div class="flex flex-wrap gap-4 mt-2 text-xs text-slate-400 font-mono">
+            <span>📍 San Francisco, CA</span>
+            <span>✉️ kavya.chandravanshi@example.com</span>
+            <span>🌐 https://kavyachandravanshi.dev</span>
+            <span>📞 +1 (555) 019-2834</span>
+          </div>
+        </div>
+
+        <!-- Executive Summary -->
+        <div>
+          <h4 class="text-xs uppercase font-mono tracking-wider text-brand-400 font-semibold mb-2">Executive Summary</h4>
+          <p class="text-slate-300">
+            Accomplished Senior Full Stack Developer with 5+ years of extensive hands-on experience designing, developing, and deploying mission-critical enterprise web applications. Deep expertise across TypeScript, React 19, Next.js, Node.js, GraphQL, PostgreSQL, and AWS cloud infrastructures. Demonstrated success leading engineering teams, reducing latency by over 40%, and delivering accessible, responsive digital solutions to hundreds of thousands of users.
+          </p>
+        </div>
+
+        <!-- Work History -->
+        <div>
+          <h4 class="text-xs uppercase font-mono tracking-wider text-brand-400 font-semibold mb-3">Professional Experience</h4>
+          
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between items-baseline">
+                <h5 class="text-white font-bold">Apex Cloud Systems — Senior Full Stack Engineer</h5>
+                <span class="text-xs font-mono text-slate-400">2023 — Present</span>
+              </div>
+              <ul class="list-disc list-inside text-xs text-slate-300 space-y-1 mt-1">
+                <li>Directed Next.js 15 migration reducing initial load times by 42% across 500K monthly active users.</li>
+                <li>Architected GraphQL microservices handling 25M+ daily requests with 99.99% uptime.</li>
+                <li>Established automated Playwright test harnesses, cutting regression defects by 38%.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-baseline">
+                <h5 class="text-white font-bold">Horizon Digital Labs — Full Stack Web Developer</h5>
+                <span class="text-xs font-mono text-slate-400">2021 — 2023</span>
+              </div>
+              <ul class="list-disc list-inside text-xs text-slate-300 space-y-1 mt-1">
+                <li>Engineered real-time collaborative state sync using Redis Pub/Sub with &lt;15ms latency.</li>
+                <li>Redesigned Stripe payment checkout flow, reducing bounce rate by 19% and processing \$2.4M ARR.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education & Certifications -->
+        <div>
+          <h4 class="text-xs uppercase font-mono tracking-wider text-brand-400 font-semibold mb-2">Education</h4>
+          <div class="flex justify-between items-baseline">
+            <div>
+              <h5 class="text-white font-bold">University of California, Berkeley</h5>
+              <p class="text-xs text-slate-400">Bachelor of Science in Computer Science (Magna Cum Laude, GPA 3.89)</p>
+            </div>
+            <span class="text-xs font-mono text-slate-400">2015 — 2019</span>
+          </div>
+        </div>
+
+        <!-- Technical Skills List -->
+        <div>
+          <h4 class="text-xs uppercase font-mono tracking-wider text-brand-400 font-semibold mb-2">Technical Skills</h4>
+          <p class="text-xs text-slate-300">
+            <strong>Frontend:</strong> React 19, Next.js 15, TypeScript, Tailwind CSS, Redux, Zustand, HTML5, CSS3/Sass, WebSockets, PWAs.<br>
+            <strong>Backend:</strong> Node.js, Express, NestJS, Go, Python, GraphQL, REST APIs, Microservices, WebRTC.<br>
+            <strong>Databases & Cloud:</strong> PostgreSQL, MongoDB, Redis, AWS (ECS, S3, CloudFront), Docker, CI/CD GitHub Actions.<br>
+            <strong>Testing & Tools:</strong> Vitest, Jest, Playwright, Cypress, Git, Figma, Webpack, Vite, Lighthouse.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-4 border-t border-slate-800 bg-slate-950/80 flex items-center justify-end gap-3">
+        <button id="close-resume-bottom-btn" type="button" class="px-5 py-2 text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl transition-colors">
+          Close Preview
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PROJECT DETAILS MODAL -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md transition-opacity duration-300">
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-in">
+      
+      <!-- Modal Header -->
+      <div class="p-5 sm:p-6 border-b border-slate-800 flex items-center justify-between bg-slate-950/80">
+        <div>
+          <span id="modal-category" class="text-xs font-mono text-brand-400 uppercase tracking-wider font-semibold">Category</span>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-white mt-0.5">Project Title</h3>
+        </div>
+        <button id="close-project-btn" type="button" aria-label="Close project modal" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-6">
+        <!-- Banner Image -->
+        <div class="w-full h-56 sm:h-72 rounded-2xl overflow-hidden bg-slate-950 border border-slate-800">
+          <img id="modal-img" src="assets/project-1.svg" alt="Project Architecture Preview" class="w-full h-full object-cover">
+        </div>
+
+        <!-- Problem & Solution -->
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">The Challenge & Vision</h4>
+          <p id="modal-problem" class="text-slate-300 text-sm leading-relaxed mb-4"></p>
+          
+          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Engineering Solution</h4>
+          <p id="modal-solution" class="text-slate-300 text-sm leading-relaxed"></p>
+        </div>
+
+        <!-- Key Outcomes / Metrics -->
+        <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-brand-400 font-semibold mb-2">Key Outcomes & Impact</h4>
+          <ul id="modal-metrics" class="space-y-1.5 text-xs text-slate-300"></ul>
+        </div>
+
+        <!-- Tech Stack Tags -->
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Technologies Used</h4>
+          <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-5 border-t border-slate-800 bg-slate-950/80 flex items-center justify-between">
+        <a id="modal-repo-link" href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold text-slate-300 hover:text-white">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          View Source Repository
+        </a>
+        <button id="close-project-bottom-btn" type="button" class="px-5 py-2 text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl transition-colors">
+          Close Window
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION POPUP -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden max-w-md bg-slate-900 border border-brand-500/50 rounded-2xl p-4 shadow-2xl flex items-center gap-3 animate-in">
+    <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+      ✓
+    </div>
+    <div class="flex-1 min-w-0">
+      <h4 id="toast-title" class="text-sm font-bold text-white">Message Sent Successfully!</h4>
+      <p id="toast-message" class="text-xs text-slate-400">Thank you for reaching out. I'll get back to you shortly.</p>
+    </div>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="js/main.js"></script>
+</body>
+</html>

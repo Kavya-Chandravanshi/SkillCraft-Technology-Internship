@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="50%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDDEC0" />
+      <stop offset="100%" stop-color="#EAB690" />
+    </linearGradient>
+    <linearGradient id="jacketGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#6366F1" />
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="15" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Background Aura -->
+  <circle cx="250" cy="250" r="235" fill="url(#bgGrad)" opacity="0.95"/>
+  <circle cx="250" cy="250" r="215" fill="#0B1120" />
+  
+  <!-- Subtle Grid Lines in BG -->
+  <g opacity="0.12" stroke="#6366F1" stroke-width="1.5">
+    <line x1="50" y1="150" x2="450" y2="150" />
+    <line x1="50" y1="250" x2="450" y2="250" />
+    <line x1="50" y1="350" x2="450" y2="350" />
+    <line x1="150" y1="50" x2="150" y2="450" />
+    <line x1="250" y1="50" x2="250" y2="450" />
+    <line x1="350" y1="50" x2="350" y2="450" />
+  </g>
+
+  <!-- Developer Silhouette / Illustration -->
+  <g id="body" filter="url(#shadow)">
+    <!-- Shoulders / Jacket -->
+    <path d="M120 460 C 130 350, 200 320, 250 320 C 300 320, 370 350, 380 460 Z" fill="url(#jacketGrad)"/>
+    <!-- Inner T-shirt with collar -->
+    <path d="M205 320 Q250 370 295 320 L275 460 L225 460 Z" fill="url(#shirtGrad)"/>
+    
+    <!-- Neck -->
+    <path d="M220 250 L220 320 Q250 335 280 320 L280 250 Z" fill="url(#skinGrad)"/>
+    <path d="M220 280 Q250 300 280 280 L280 300 Q250 320 220 300 Z" fill="#D49A70" opacity="0.4"/>
+    
+    <!-- Head Base -->
+    <ellipse cx="250" cy="210" rx="68" ry="82" fill="url(#skinGrad)"/>
+    
+    <!-- Modern Hair Cut -->
+    <path d="M182 195 C 175 140, 200 110, 250 110 C 305 110, 325 135, 322 185 C 310 130, 270 120, 225 128 C 195 134, 185 165, 182 195 Z" fill="#1E1B4B"/>
+    <path d="M178 185 C 185 140, 230 115, 270 118 C 305 120, 325 145, 322 180 C 315 150, 270 135, 220 145 C 190 152, 182 170, 178 185 Z" fill="#312E81"/>
+    
+    <!-- Ears -->
+    <ellipse cx="180" cy="215" rx="10" ry="16" fill="url(#skinGrad)"/>
+    <ellipse cx="320" cy="215" rx="10" ry="16" fill="url(#skinGrad)"/>
+    
+    <!-- Modern Designer Glasses -->
+    <g stroke="#0F172A" stroke-width="4.5" fill="none">
+      <!-- Left frame -->
+      <rect x="195" y="190" width="46" height="36" rx="10" fill="#0284C7" fill-opacity="0.12" stroke="#38BDF8"/>
+      <!-- Right frame -->
+      <rect x="259" y="190" width="46" height="36" rx="10" fill="#0284C7" fill-opacity="0.12" stroke="#38BDF8"/>
+      <!-- Bridge -->
+      <path d="M241 205 Q250 198 259 205" stroke="#38BDF8"/>
+      <!-- Temples -->
+      <path d="M195 200 L180 198" stroke="#38BDF8"/>
+      <path d="M305 200 L320 198" stroke="#38BDF8"/>
+    </g>
+
+    <!-- Eyes (Friendly behind glasses) -->
+    <ellipse cx="218" cy="208" rx="5" ry="6" fill="#0F172A"/>
+    <ellipse cx="282" cy="208" rx="5" ry="6" fill="#0F172A"/>
+    <circle cx="216" cy="206" r="2" fill="#FFFFFF"/>
+    <circle cx="280" cy="206" r="2" fill="#FFFFFF"/>
+
+    <!-- Eyebrows -->
+    <path d="M200 182 Q218 176 236 182" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M264 182 Q282 176 300 182" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+    <!-- Nose -->
+    <path d="M250 215 L246 232 L254 232" stroke="#D49A70" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+    <!-- Warm Confident Smile -->
+    <path d="M232 254 Q250 272 268 254" stroke="#881337" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    
+    <!-- Stylish Trim Beard / Stubble -->
+    <path d="M224 260 Q250 288 276 260" stroke="#1E1B4B" stroke-width="2.5" stroke-dasharray="2,3" fill="none" opacity="0.65"/>
+  </g>
+
+  <!-- Glowing Code Tag Elements floating around -->
+  <g transform="translate(60, 110)">
+    <rect width="68" height="34" rx="8" fill="#1E293B" opacity="0.9" stroke="#6366F1" stroke-width="1.5"/>
+    <text x="34" y="22" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="bold" fill="#A5B4FC" text-anchor="middle">&lt;dev/&gt;</text>
+  </g>
+  <g transform="translate(365, 120)">
+    <rect width="76" height="34" rx="8" fill="#1E293B" opacity="0.9" stroke="#06B6D4" stroke-width="1.5"/>
+    <text x="38" y="22" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="bold" fill="#67E8F9" text-anchor="middle">{react}</text>
+  </g>
+  <g transform="translate(370, 360)">
+    <rect width="70" height="34" rx="8" fill="#1E293B" opacity="0.9" stroke="#10B981" stroke-width="1.5"/>
+    <text x="35" y="22" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="bold" fill="#6EE7B7" text-anchor="middle">⚡node</text>
+  </g>
+  <g transform="translate(55, 340)">
+    <rect width="76" height="34" rx="8" fill="#1E293B" opacity="0.9" stroke="#EC4899" stroke-width="1.5"/>
+    <text x="38" y="22" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="bold" fill="#F472B6" text-anchor="middle">API 🚀</text>
+  </g>
+</svg>

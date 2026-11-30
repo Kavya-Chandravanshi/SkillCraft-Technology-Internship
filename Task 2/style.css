@@ -1,0 +1,815 @@
+/* ==========================================================================
+   Precision Stopwatch Application Stylesheet
+   ========================================================================== */
+
+:root {
+  /* Dark Theme Palette (Default) */
+  --bg-primary: #0f1117;
+  --bg-secondary: #171b26;
+  --bg-card: rgba(26, 32, 47, 0.75);
+  --bg-card-border: rgba(255, 255, 255, 0.08);
+  --bg-hover: rgba(255, 255, 255, 0.05);
+  
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --text-subtle: #6b7280;
+
+  --accent-primary: #6366f1;
+  --accent-secondary: #818cf8;
+  --accent-glow: #4f46e5;
+
+  --color-start: #10b981;
+  --color-start-hover: #059669;
+  --color-start-glow: rgba(16, 185, 129, 0.35);
+
+  --color-pause: #f59e0b;
+  --color-pause-hover: #d97706;
+  --color-pause-glow: rgba(245, 158, 11, 0.35);
+
+  --color-fastest: #10b981;
+  --color-slowest: #ef4444;
+
+  --dial-bg: #1f2533;
+  --dial-track: rgba(99, 102, 241, 0.15);
+  
+  --card-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--bg-card-border);
+  --btn-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.25);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="light"] {
+  --bg-primary: #f0f3f8;
+  --bg-secondary: #e2e8f0;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-card-border: rgba(0, 0, 0, 0.07);
+  --bg-hover: rgba(0, 0, 0, 0.04);
+  
+  --text-main: #111827;
+  --text-muted: #4b5563;
+  --text-subtle: #9ca3af;
+
+  --accent-primary: #4f46e5;
+  --accent-secondary: #6366f1;
+  --accent-glow: #818cf8;
+
+  --dial-bg: #e5e9f2;
+  --dial-track: rgba(79, 70, 229, 0.15);
+  
+  --card-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.08), 0 0 0 1px var(--bg-card-border);
+  --btn-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.08);
+}
+
+/* Reset and Base Setup */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.08) 0px, transparent 50%);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+  overflow-x: hidden;
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+/* App Container */
+.app-container {
+  width: 100%;
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: auto;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.stopwatch-icon {
+  width: 26px;
+  height: 26px;
+  color: var(--accent-secondary);
+}
+
+.brand-accent {
+  color: var(--accent-secondary);
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--bg-card-border);
+  color: var(--text-muted);
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  backdrop-filter: blur(8px);
+}
+
+.icon-btn:hover {
+  color: var(--text-main);
+  background: var(--bg-hover);
+  border-color: var(--accent-primary);
+  transform: translateY(-1px);
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Main Display Card */
+.display-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--bg-card-border);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px 28px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Circular Dial and Content */
+.timer-dial-wrapper {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0 20px;
+}
+
+.timer-dial {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.dial-background {
+  fill: none;
+  stroke: var(--dial-track);
+  stroke-width: 8;
+}
+
+.dial-progress {
+  fill: none;
+  stroke: url(#dialGradient);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 911; /* 2 * PI * 145 = 911.06 */
+  stroke-dashoffset: 911;
+  transition: stroke-dashoffset 0.05s linear;
+}
+
+.timer-center-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.current-lap-indicator {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 4px 12px;
+  background: rgba(99, 102, 241, 0.12);
+  border-radius: var(--radius-full);
+  margin-bottom: 8px;
+}
+
+/* Time Readout Typography */
+.time-readout {
+  font-family: var(--font-mono);
+  font-size: 3.25rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--text-main);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  line-height: 1;
+  user-select: none;
+}
+
+.time-unit {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+.colon {
+  margin: 0 1px;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.ms-unit {
+  font-size: 2rem;
+  color: var(--accent-secondary);
+  font-weight: 600;
+  margin-left: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.period {
+  color: var(--accent-secondary);
+  opacity: 0.7;
+}
+
+.split-readout {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* Stats Summary Bar */
+.stats-bar {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--bg-card-border);
+  border-radius: var(--radius-md);
+  padding: 10px 18px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-bottom: 26px;
+}
+
+[data-theme="light"] .stats-bar {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-subtle);
+  font-weight: 600;
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.stat-divider {
+  width: 1px;
+  height: 26px;
+  background: var(--bg-card-border);
+}
+
+.fastest-text {
+  color: var(--color-fastest) !important;
+}
+
+.slowest-text {
+  color: var(--color-slowest) !important;
+}
+
+/* Controls Wrapper */
+.controls-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.control-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: all var(--transition-normal);
+  font-family: var(--font-sans);
+}
+
+.control-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Primary Big Button (Start / Pause) */
+.primary-btn {
+  width: 90px;
+  height: 90px;
+  border-radius: var(--radius-full);
+  color: #ffffff;
+  box-shadow: var(--btn-shadow);
+  position: relative;
+}
+
+.primary-btn.start {
+  background: linear-gradient(135deg, var(--color-start), #059669);
+  box-shadow: 0 8px 24px var(--color-start-glow);
+}
+
+.primary-btn.start:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 12px 28px var(--color-start-glow);
+}
+
+.primary-btn.pause {
+  background: linear-gradient(135deg, var(--color-pause), #d97706);
+  box-shadow: 0 8px 24px var(--color-pause-glow);
+}
+
+.primary-btn.pause:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 12px 28px var(--color-pause-glow);
+}
+
+.primary-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.97);
+}
+
+.primary-btn .btn-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.primary-btn .btn-text {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Secondary Buttons (Lap, Reset) */
+.secondary-btn {
+  width: 74px;
+  height: 74px;
+  border-radius: var(--radius-full);
+  background: var(--bg-secondary);
+  border: 1px solid var(--bg-card-border);
+  color: var(--text-main);
+  box-shadow: var(--btn-shadow);
+}
+
+.secondary-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+}
+
+.secondary-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.secondary-btn .btn-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--text-muted);
+}
+
+.secondary-btn .btn-text {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Keyboard Shortcut Badges */
+.key-badge {
+  position: absolute;
+  bottom: -8px;
+  background: var(--bg-primary);
+  border: 1px solid var(--bg-card-border);
+  color: var(--text-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+/* Lap Times Section */
+.laps-section {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--bg-card-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.laps-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px;
+}
+
+.laps-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.laps-title-group h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.badge {
+  background: rgba(99, 102, 241, 0.15);
+  color: var(--accent-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.laps-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.pill-btn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--bg-card-border);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.pill-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.pill-btn:hover:not(:disabled) {
+  color: var(--text-main);
+  border-color: var(--accent-primary);
+  background: var(--bg-hover);
+}
+
+.pill-btn.danger:hover:not(:disabled) {
+  color: #ef4444;
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.pill-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Laps Table */
+.laps-table-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.lap-table-head {
+  display: grid;
+  grid-template-columns: 1.2fr 2fr 2fr;
+  padding: 8px 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-subtle);
+  border-bottom: 1px solid var(--bg-card-border);
+}
+
+.col-lap {
+  text-align: left;
+}
+
+.col-split {
+  text-align: right;
+}
+
+.col-overall {
+  text-align: right;
+}
+
+.laps-list {
+  list-style: none;
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 4px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Custom Scrollbar */
+.laps-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.laps-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.laps-list::-webkit-scrollbar-thumb {
+  background: var(--bg-card-border);
+  border-radius: 4px;
+}
+
+.laps-list::-webkit-scrollbar-thumb:hover {
+  background: var(--text-subtle);
+}
+
+/* Lap Row */
+.lap-item {
+  display: grid;
+  grid-template-columns: 1.2fr 2fr 2fr;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--text-main);
+  background: transparent;
+  transition: background-color var(--transition-fast);
+  animation: slideDown 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lap-item:hover {
+  background: var(--bg-hover);
+}
+
+.lap-item .lap-id-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.lap-item .lap-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+}
+
+/* Fastest and Slowest Lap Tag Styles */
+.lap-item.fastest {
+  color: var(--color-fastest);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.lap-item.fastest .lap-tag {
+  background: rgba(16, 185, 129, 0.2);
+  color: var(--color-fastest);
+}
+
+.lap-item.slowest {
+  color: var(--color-slowest);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.lap-item.slowest .lap-tag {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--color-slowest);
+}
+
+.lap-split-time {
+  text-align: right;
+  font-weight: 600;
+}
+
+.lap-total-time {
+  text-align: right;
+  color: var(--text-muted);
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 32px 16px;
+  color: var(--text-subtle);
+  text-align: center;
+}
+
+.empty-state svg {
+  width: 32px;
+  height: 32px;
+  opacity: 0.5;
+}
+
+.empty-state p {
+  font-size: 0.85rem;
+  max-width: 280px;
+  line-height: 1.4;
+}
+
+.empty-state strong {
+  color: var(--accent-secondary);
+}
+
+/* Footer */
+.app-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 12px;
+}
+
+.shortcut-hints {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 0.78rem;
+  color: var(--text-subtle);
+}
+
+kbd {
+  background: var(--bg-card);
+  border: 1px solid var(--bg-card-border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.copyright {
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+  letter-spacing: 0.02em;
+}
+
+/* Toast Notifications */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  background: var(--text-main);
+  color: var(--bg-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: var(--radius-full);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.toast.hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(12px);
+}
+
+/* Utility Classes */
+.hidden {
+  display: none !important;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 480px) {
+  body {
+    padding: 12px 8px;
+  }
+
+  .display-card {
+    padding: 24px 16px 20px;
+  }
+
+  .timer-dial-wrapper {
+    width: 250px;
+    height: 250px;
+  }
+
+  .time-readout {
+    font-size: 2.5rem;
+  }
+
+  .ms-unit {
+    font-size: 1.6rem;
+  }
+
+  .controls-wrapper {
+    gap: 12px;
+  }
+
+  .primary-btn {
+    width: 78px;
+    height: 78px;
+  }
+
+  .secondary-btn {
+    width: 64px;
+    height: 64px;
+  }
+
+  .lap-table-head,
+  .lap-item {
+    font-size: 0.8rem;
+    padding: 8px 8px;
+  }
+}

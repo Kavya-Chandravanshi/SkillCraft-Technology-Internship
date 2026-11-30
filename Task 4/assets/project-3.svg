@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="p3Grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#180c2e"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#p3Grad)"/>
+  
+  <rect x="30" y="30" width="740" height="440" rx="12" fill="#0F172A" stroke="#6D28D9" stroke-width="1.5"/>
+  <rect x="30" y="30" width="740" height="40" rx="12" fill="#1E1B4B"/>
+  <circle cx="55" cy="50" r="6" fill="#EF4444"/>
+  <circle cx="75" cy="50" r="6" fill="#F59E0B"/>
+  <circle cx="95" cy="50" r="6" fill="#10B981"/>
+  <text x="120" y="55" font-family="'JetBrains Mono', monospace" font-size="13" fill="#C4B5FD">src/controllers/auth.ts — SynthCode IDE</text>
+
+  <!-- Left: Code Editor -->
+  <rect x="30" y="70" width="470" height="400" fill="#090D16"/>
+  <g font-family="'JetBrains Mono', monospace" font-size="13">
+    <text x="45" y="105" fill="#64748B">1  <tspan fill="#F43F5E">import</tspan> <tspan fill="#E2E8F0">{ Router }</tspan> <tspan fill="#F43F5E">from</tspan> <tspan fill="#10B981">'express'</tspan>;</text>
+    <text x="45" y="130" fill="#64748B">2  <tspan fill="#F43F5E">import</tspan> <tspan fill="#E2E8F0">{ hashPassword, verifyToken }</tspan> <tspan fill="#F43F5E">from</tspan> <tspan fill="#10B981">'@lib/crypto'</tspan>;</text>
+    <text x="45" y="155" fill="#64748B">3</text>
+    <text x="45" y="180" fill="#64748B">4  <tspan fill="#F43F5E">export const</tspan> <tspan fill="#38BDF8">authRouter</tspan> = <tspan fill="#FBBF24">Router</tspan>();</text>
+    <text x="45" y="205" fill="#64748B">5</text>
+    <text x="45" y="230" fill="#64748B">6  <tspan fill="#38BDF8">authRouter</tspan>.<tspan fill="#60A5FA">post</tspan>(<tspan fill="#10B981">'/login'</tspan>, <tspan fill="#F43F5E">async</tspan> (req, res) =&gt; {</text>
+    <text x="45" y="255" fill="#64748B">7    <tspan fill="#F43F5E">const</tspan> { email, password } = req.body;</text>
+    
+    <!-- AI Autocomplete Ghost Suggestion -->
+    <rect x="75" y="268" width="400" height="70" rx="4" fill="#6366F1" fill-opacity="0.15" stroke="#818CF8" stroke-dasharray="3,3"/>
+    <text x="85" y="285" fill="#A5B4FC">// AI Suggestion: (Press Tab to Accept)</text>
+    <text x="85" y="305" fill="#818CF8">const user = await db.user.findUnique({ where: { email } });</text>
+    <text x="85" y="325" fill="#818CF8">if (!user || !await verify(password, user.hash)) return 401;</text>
+    
+    <text x="45" y="360" fill="#64748B">8    <tspan fill="#38BDF8">return</tspan> res.json({ token: sessionToken });</text>
+    <text x="45" y="385" fill="#64748B">9  });</text>
+  </g>
+
+  <!-- Right: AI Copilot Chat Panel -->
+  <rect x="500" y="70" width="270" height="400" fill="#111827" stroke="#1F2937" stroke-width="1"/>
+  <rect x="500" y="70" width="270" height="40" fill="#1E1B4B"/>
+  <text x="520" y="95" font-family="sans-serif" font-size="13" font-weight="bold" fill="#E0E7FF">✨ Copilot Agent</text>
+  <circle cx="730" cy="90" r="5" fill="#10B981"/>
+
+  <!-- Chat Bubbles -->
+  <rect x="515" y="125" width="240" height="55" rx="8" fill="#1F2937"/>
+  <text x="525" y="145" font-family="sans-serif" font-size="11" fill="#E5E7EB">User: Refactor with Argon2 and add rate limiting protection.</text>
+
+  <rect x="515" y="195" width="240" height="110" rx="8" fill="#312E81" stroke="#4F46E5"/>
+  <text x="525" y="215" font-family="sans-serif" font-size="11" font-weight="bold" fill="#A5B4FC">Copilot:</text>
+  <text x="525" y="235" font-family="sans-serif" font-size="11" fill="#E0E7FF">Added express-rate-limit middleware with Redis store and upgraded hashing to Argon2id.</text>
+  <rect x="525" y="260" width="105" height="24" rx="4" fill="#4F46E5"/>
+  <text x="535" y="276" font-family="sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF">Apply Diff (⌘K)</text>
+
+  <!-- Input Box -->
+  <rect x="515" y="420" width="240" height="35" rx="6" fill="#1F2937" stroke="#374151"/>
+  <text x="525" y="442" font-family="sans-serif" font-size="11" fill="#6B7280">Ask Copilot anything...</text>
+</svg>
