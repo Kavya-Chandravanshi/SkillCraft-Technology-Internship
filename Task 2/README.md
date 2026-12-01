@@ -2,6 +2,8 @@
 
 A modern, highly accurate, and responsive stopwatch web application built using standard web technologies (**HTML5**, **CSS3**, and **Vanilla JavaScript**).
 
+🔗 **Live Demo:** [https://skillcraft-technology-internship-ta-three.vercel.app/](https://skillcraft-technology-internship-ta-three.vercel.app/)
+
 ---
 
 ## 🌟 Key Features

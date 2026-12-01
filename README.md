@@ -6,13 +6,13 @@ Welcome to the **SkillCraft Technology Web Development Internship** repository! 
 
 ## 📂 Repository Contents & Task Overview
 
-| Task | Project Title | Description | Technologies | Folder |
-| :---: | :--- | :--- | :--- | :---: |
-| **01** | **AuraNav** | Interactive & Responsive Navigation Menu with dynamic scroll effects, glassmorphic styling, and scrollspy. | HTML5, CSS3, JavaScript | [`Task 1/`](./Task%201/) |
-| **02** | **ChronoPrecision** | High-precision Stopwatch web app featuring lap timing, statistical highlights (fastest/slowest), and Web Audio synth tones. | HTML5, CSS3, JavaScript, Web Audio API | [`Task 2/`](./Task%202/) |
-| **03** | **Tic-Tac-Toe Pro** | Interactive Tic-Tac-Toe game with Minimax AI (unbeatable mode), 2-player local play, sound effects, and confetti animations. | HTML5, CSS3, JavaScript, Canvas API | [`Task 3/`](./Task%203/) |
-| **04** | **Personal Portfolio** | Modern, responsive personal portfolio website showcasing full-stack skills, experience timeline, interactive skill filters, and contact forms. | HTML5, CSS3, JavaScript, SVG | [`Task 4/`](./Task%204/) |
-| **05** | **SkyPulse Weather** | Real-time weather application with geolocation, global search, Open-Meteo API integration, hourly/daily forecasts, and unit toggling. | HTML5, CSS3, JavaScript, Open-Meteo API | [`Task 5/`](./Task%205/) |
+| Task | Project Title | Description | Technologies | Folder | Live Demo |
+| :---: | :--- | :--- | :--- | :---: | :---: |
+| **01** | **AuraNav** | Interactive & Responsive Navigation Menu with dynamic scroll effects, glassmorphic styling, and scrollspy. | HTML5, CSS3, JavaScript | [`Task 1/`](./Task%201/) | [Live Demo](https://skillcraft-technology-internship-ta.vercel.app/) |
+| **02** | **ChronoPrecision** | High-precision Stopwatch web app featuring lap timing, statistical highlights (fastest/slowest), and Web Audio synth tones. | HTML5, CSS3, JavaScript, Web Audio API | [`Task 2/`](./Task%202/) | [Live Demo](https://skillcraft-technology-internship-ta-three.vercel.app/) |
+| **03** | **Tic-Tac-Toe Pro** | Interactive Tic-Tac-Toe game with Minimax AI (unbeatable mode), 2-player local play, sound effects, and confetti animations. | HTML5, CSS3, JavaScript, Canvas API | [`Task 3/`](./Task%203/) | [Live Demo](https://skillcraft-technology-internship-ta-six.vercel.app/) |
+| **04** | **Personal Portfolio** | Modern, responsive personal portfolio website showcasing full-stack skills, experience timeline, interactive skill filters, and contact forms. | HTML5, CSS3, JavaScript, SVG | [`Task 4/`](./Task%204/) | [Live Demo](https://skillcraft-technology-internship-ta-one.vercel.app/) |
+| **05** | **SkyPulse Weather** | Real-time weather application with geolocation, global search, Open-Meteo API integration, hourly/daily forecasts, and unit toggling. | HTML5, CSS3, JavaScript, Open-Meteo API | [`Task 5/`](./Task%205/) | [Live Demo](https://skillcraft-technology-internship-ta-topaz.vercel.app/) |
 
 ---
 

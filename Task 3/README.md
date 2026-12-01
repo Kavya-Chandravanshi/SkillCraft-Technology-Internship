@@ -2,6 +2,8 @@
 
 An interactive, modern, and responsive **Tic-Tac-Toe** web application built with vanilla **HTML5**, **CSS3**, and **JavaScript**.
 
+🔗 **Live Demo:** [https://skillcraft-technology-internship-ta-six.vercel.app/](https://skillcraft-technology-internship-ta-six.vercel.app/)
+
 ---
 
 ## 🌟 Key Features

@@ -2,6 +2,8 @@
 
 A modern, responsive, and interactive navigation menu built using **HTML5**, **CSS3**, and **JavaScript**.
 
+🔗 **Live Demo:** [https://skillcraft-technology-internship-ta.vercel.app/](https://skillcraft-technology-internship-ta.vercel.app/)
+
 ---
 
 ## 🌟 Key Features
